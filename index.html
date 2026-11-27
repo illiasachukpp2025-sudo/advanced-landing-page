@@ -12,6 +12,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" />
 </head>
 <body class="overflow-x-hidden bg-[#0B0F17] font-['Inter',sans-serif] text-slate-100 antialiased selection:bg-cyan-300/30">
   <header class="sticky top-0 z-50 border-b border-white/10 bg-[#121824]/95 backdrop-blur-xl">
@@ -77,7 +79,7 @@
           <p class="mb-5 inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/[0.06] px-3 py-1.5 text-xs font-semibold tracking-wide text-cyan-200">
             <span class="h-1.5 w-1.5 rounded-full bg-cyan-300 shadow-[0_0_10px_#00E5FF]"></span>Modulon · персоналізований 3D-друк
           </p>
-          <h1 id="hero-title" class="max-w-2xl text-3xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-4xl lg:text-5xl">Твоя 3D-модель. Реальна ціна за 60 секунд.</h1>
+          <h1 id="hero-title" class="max-w-2xl text-3xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-4xl lg:text-5xl" aria-label="Твоя 3D-модель. Реальна ціна за 60 секунд.">Твоя 3D-модель. <br class="hidden sm:inline"><span id="typed-text" class="text-[#00E5FF]" aria-hidden="true"></span><span class="sr-only">Реальна ціна за 60 секунд.</span></h1>
           <p class="mt-6 max-w-xl text-base leading-7 text-slate-400 sm:text-lg">Завантажуй файл, обирай матеріал та отримуй точний розрахунок вартості й термінів виготовлення в реальному часі — без дзвінків та очікування.</p>
           <a href="#upload" class="mt-9 inline-flex min-h-12 w-full max-w-full min-w-0 items-center justify-center gap-2 rounded-lg bg-[#0066FF] px-4 py-3 text-center font-bold text-white shadow-lg shadow-blue-950/30 transition duration-200 hover:bg-blue-500 hover:shadow-xl hover:shadow-blue-950/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0F17] sm:w-auto sm:px-6">
             <span class="min-w-0 whitespace-normal">Розрахувати вартість за 1 хвилину</span><i data-lucide="arrow-up-right" class="h-4 w-4 shrink-0" aria-hidden="true"></i>
@@ -204,30 +206,186 @@
         <article class="group overflow-hidden rounded-xl border border-white/10 bg-[#121824] transition duration-200 hover:-translate-y-1 hover:border-cyan-300/30"><img src="assets/images/lucid-origin_%D0%A5%D0%BE%D0%B1%D1%96-%D1%84%D1%96%D0%B3%D1%83%D1%80%D0%BA%D0%B0_%D0%B7_%D0%BB%D0%B8%D1%82%D0%BE%D1%97_%D1%81%D0%BC%D0%BE%D0%BB%D0%B8_%D0%B4%D0%B5%D1%82%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE_%D0%B2%D0%B8%D0%BB%D1%96%D0%BF%D0%BB%D0%B5-0.jpg" alt="Модель для друку фотополімерною смолою" class="aspect-[4/3] w-full object-cover transition duration-200 group-hover:scale-[1.02]"><div class="p-5"><p class="text-xs font-medium uppercase tracking-wider text-cyan-300">SLA 3D-друк (Resin)</p><h3 class="mt-2 font-semibold text-white">Високоточний друк фотополімерною смолою</h3><p class="mt-2 text-sm leading-6 text-slate-400">Для деталей із високою деталізацією та ювелірних мікро-моделей.</p></div></article>
         <article class="group overflow-hidden rounded-xl border border-white/10 bg-[#121824] transition duration-200 hover:-translate-y-1 hover:border-cyan-300/30"><img src="assets/images/gpt-image-2_%D0%9A%D1%80%D1%96%D0%BF%D0%BB%D0%B5%D0%BD%D0%BD%D1%8F_%D0%B7_%D0%BC%D1%96%D1%86%D0%BD%D0%BE%D0%B3%D0%BE_ABS-%D0%BF%D0%BB%D0%B0%D1%81%D1%82%D0%B8%D0%BA%D1%83_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D1%96%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C-0.jpg" alt="Деталь для швидкого прототипування" class="aspect-[4/3] w-full object-cover transition duration-200 group-hover:scale-[1.02]"><div class="p-5"><p class="text-xs font-medium uppercase tracking-wider text-cyan-300">Прототипування</p><h3 class="mt-2 font-semibold text-white">Швидке прототипування та малосерійне виробництво</h3><p class="mt-2 text-sm leading-6 text-slate-400">Виготовлення дослідних зразків і серійних партій із автоматичним застосуванням оптових знижок.</p></div></article>
       </div>
+      <div class="mt-9">
+        <p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300">Галерея робіт</p>
+        <h3 class="mb-6 text-xl font-semibold text-white sm:text-2xl">Виконані роботи</h3>
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <a href="assets/images/інженерний%20корпус.jpg" data-fancybox="modulon-gallery" data-caption="FDM 3D-друк · Матеріал: PETG · Інженерний корпус з високою ударостійкістю та точністю розмірів ±0.2 мм" class="group relative overflow-hidden rounded-xl border border-white/10 bg-[#121824] transition duration-200 hover:-translate-y-1 hover:border-cyan-300/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300" aria-label="Дивитися: інженерний корпус, FDM друк з PETG">
+            <img src="assets/images/інженерний%20корпус.jpg" alt="Інженерний корпус, надрукований з PETG" loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover transition duration-300 group-hover:scale-[1.04]">
+            <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0B0F17]/95 via-[#0B0F17]/60 to-transparent p-4 text-left text-xs text-slate-200">FDM · PETG · Корпус</span>
+          </a>
+          <a href="assets/images/lucid-origin_%D0%A5%D0%BE%D0%B1%D1%96-%D1%84%D1%96%D0%B3%D1%83%D1%80%D0%BA%D0%B0_%D0%B7_%D0%BB%D0%B8%D1%82%D0%BE%D1%97_%D1%81%D0%BC%D0%BE%D0%BB%D0%B8_%D0%B4%D0%B5%D1%82%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE_%D0%B2%D0%B8%D0%BB%D1%96%D0%BF%D0%BB%D0%B5-0.jpg" data-fancybox="modulon-gallery" data-caption="SLA 3D-друк · Матеріал: Resin (фотополімерна смола) · Колекційна фігурка з мікродеталями та гладкою поверхнею" class="group relative overflow-hidden rounded-xl border border-white/10 bg-[#121824] transition duration-200 hover:-translate-y-1 hover:border-cyan-300/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300" aria-label="Дивитися: фігурка з фотополімерної смоли, SLA друк">
+            <img src="assets/images/lucid-origin_%D0%A5%D0%BE%D0%B1%D1%96-%D1%84%D1%96%D0%B3%D1%83%D1%80%D0%BA%D0%B0_%D0%B7_%D0%BB%D0%B8%D1%82%D0%BE%D1%97_%D1%81%D0%BC%D0%BE%D0%BB%D0%B8_%D0%B4%D0%B5%D1%82%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE_%D0%B2%D0%B8%D0%BB%D1%96%D0%BF%D0%BB%D0%B5-0.jpg" alt="Фігурка, надрукована з фотополімерної смоли" loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover transition duration-300 group-hover:scale-[1.04]">
+            <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0B0F17]/95 via-[#0B0F17]/60 to-transparent p-4 text-left text-xs text-slate-200">SLA · Resin · Фігурка</span>
+          </a>
+          <a href="assets/images/gpt-image-2_%D0%9A%D1%80%D1%96%D0%BF%D0%BB%D0%B5%D0%BD%D0%BD%D1%8F_%D0%B7_%D0%BC%D1%96%D1%86%D0%BD%D0%BE%D0%B3%D0%BE_ABS-%D0%BF%D0%BB%D0%B0%D1%81%D1%82%D0%B8%D0%BA%D1%83_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D1%96%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C-0.jpg" data-fancybox="modulon-gallery" data-caption="FDM 3D-друк · Матеріал: ABS · Функціональне кріплення, термостійкість до 90°C, постобробка шліфуванням" class="group relative overflow-hidden rounded-xl border border-white/10 bg-[#121824] transition duration-200 hover:-translate-y-1 hover:border-cyan-300/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300" aria-label="Дивитися: кріплення з ABS-пластику, FDM друк">
+            <img src="assets/images/gpt-image-2_%D0%9A%D1%80%D1%96%D0%BF%D0%BB%D0%B5%D0%BD%D0%BD%D1%8F_%D0%B7_%D0%BC%D1%96%D1%86%D0%BD%D0%BE%D0%B3%D0%BE_ABS-%D0%BF%D0%BB%D0%B0%D1%81%D1%82%D0%B8%D0%BA%D1%83_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D1%96%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C-0.jpg" alt="Функціональне кріплення, надруковане з ABS-пластику" loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover transition duration-300 group-hover:scale-[1.04]">
+            <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0B0F17]/95 via-[#0B0F17]/60 to-transparent p-4 text-left text-xs text-slate-200">FDM · ABS · Кріплення</span>
+          </a>
+        </div>
+      </div>
       <p class="mt-9 text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300">Відгуки</p>
-      <h3 class="mb-5 mt-3 text-xl font-semibold text-white sm:text-2xl">Відгуки клієнтів</h3>
-      <div class="grid gap-3 sm:grid-cols-3">
-        <article class="rounded-xl border border-white/10 bg-[#121824] p-6">
-          <div class="mb-3 flex gap-1 text-cyan-300" role="img" aria-label="Оцінка: 5 з 5 зірок">
-            <i data-lucide="star" class="h-4 w-4 fill-current" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 fill-current" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 fill-current" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 fill-current" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 fill-current" aria-hidden="true"></i>
+      <h3 class="mb-8 mt-3 text-xl font-semibold text-white sm:text-2xl">Відгуки клієнтів</h3>
+
+      <div class="testimonials-swiper swiper relative !py-2" role="region" aria-roledescription="карусель" aria-label="Відгуки клієнтів Modulon">
+
+        <div class="swiper-wrapper">
+
+          <div class="swiper-slide h-auto" role="group" aria-roledescription="слайд" aria-label="1 з 6">
+
+            <figure class="flex h-full flex-col rounded-xl border border-white/10 bg-[#121824] p-6 transition duration-200 hover:border-cyan-300/30">
+
+              <div class="mb-4 flex gap-1 text-cyan-300" role="img" aria-label="Оцінка: 5 з 5 зірок">
+
+                <i data-lucide="star" class="h-4 w-4 fill-current" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 fill-current" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 fill-current" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 fill-current" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 fill-current" aria-hidden="true"></i>
+
+              </div>
+
+              <blockquote class="text-sm leading-6 text-slate-300">«Замовляли партію з 50 корпусів для РЕБ з PETG. Калькулятор миттєво порахував оптову знижку. Якість друку та швидкість доставки на висоті.»</blockquote>
+
+              <figcaption class="mt-auto flex items-center gap-3 pt-5">
+
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=96&h=96&q=80" alt="Портрет клієнта Олексій" loading="lazy" decoding="async" class="h-10 w-10 shrink-0 rounded-full border border-white/10 object-cover">
+
+                <div><p class="text-sm font-semibold text-white">Олексій</p><p class="text-xs text-slate-400">Інженер-розробник</p></div>
+
+              </figcaption>
+
+            </figure>
+
           </div>
-          <blockquote class="text-sm leading-6 text-slate-300">«Замовляли партію з 50 корпусів для РЕБ з PETG. Калькулятор миттєво порахував оптову знижку. Якість друку та швидкість доставки на висоті.»</blockquote>
-          <footer class="mt-4 text-xs text-slate-400">Олексій, інженер-розробник</footer>
-        </article>
-        <article class="rounded-xl border border-white/10 bg-[#121824] p-6">
-          <div class="mb-3 flex gap-1 text-cyan-300" role="img" aria-label="Оцінка: 5 з 5 зірок">
-            <i data-lucide="star" class="h-4 w-4 fill-current" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 fill-current" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 fill-current" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 fill-current" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 fill-current" aria-hidden="true"></i>
+          <div class="swiper-slide h-auto" role="group" aria-roledescription="слайд" aria-label="2 з 6">
+
+            <figure class="flex h-full flex-col rounded-xl border border-white/10 bg-[#121824] p-6 transition duration-200 hover:border-cyan-300/30">
+
+              <div class="mb-4 flex gap-1 text-cyan-300" role="img" aria-label="Оцінка: 5 з 5 зірок">
+
+                <i data-lucide="star" class="h-4 w-4 fill-current" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 fill-current" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 fill-current" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 fill-current" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 fill-current" aria-hidden="true"></i>
+
+              </div>
+
+              <blockquote class="text-sm leading-6 text-slate-300">«Завантажив STL файл улюбленого персонажа. Система сама виправила геометрію. Надрукували зі смоли (SLA) — деталізація просто неймовірна!»</blockquote>
+
+              <figcaption class="mt-auto flex items-center gap-3 pt-5">
+
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=96&h=96&q=80" alt="Портрет клієнта Максим" loading="lazy" decoding="async" class="h-10 w-10 shrink-0 rounded-full border border-white/10 object-cover">
+
+                <div><p class="text-sm font-semibold text-white">Максим</p><p class="text-xs text-slate-400">Колекціонер</p></div>
+
+              </figcaption>
+
+            </figure>
+
           </div>
-          <blockquote class="text-sm leading-6 text-slate-300">«Завантажив STL файл улюбленого персонажа. Система сама виправила геометрію. Надрукували зі смоли (SLA) — деталізація просто неймовірна!»</blockquote>
-          <footer class="mt-4 text-xs text-slate-400">Максим, колекціонер</footer>
-        </article>
-        <article class="rounded-xl border border-white/10 bg-[#121824] p-6">
-          <div class="mb-3 flex gap-1 text-cyan-300" role="img" aria-label="Оцінка: 5 з 5 зірок">
-            <i data-lucide="star" class="h-4 w-4 fill-current" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 fill-current" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 fill-current" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 fill-current" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 fill-current" aria-hidden="true"></i>
+          <div class="swiper-slide h-auto" role="group" aria-roledescription="слайд" aria-label="3 з 6">
+
+            <figure class="flex h-full flex-col rounded-xl border border-white/10 bg-[#121824] p-6 transition duration-200 hover:border-cyan-300/30">
+
+              <div class="mb-4 flex gap-1 text-cyan-300" role="img" aria-label="Оцінка: 5 з 5 зірок">
+
+                <i data-lucide="star" class="h-4 w-4 fill-current" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 fill-current" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 fill-current" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 fill-current" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 fill-current" aria-hidden="true"></i>
+
+              </div>
+
+              <blockquote class="text-sm leading-6 text-slate-300">«Зручно, що можна відразу отримати рахунок для безготівкової оплати. ABS пластик міцний, деталі сіли ідеально.»</blockquote>
+
+              <figcaption class="mt-auto flex items-center gap-3 pt-5">
+
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=96&h=96&q=80" alt="Портрет клієнта Ірина" loading="lazy" decoding="async" class="h-10 w-10 shrink-0 rounded-full border border-white/10 object-cover">
+
+                <div><p class="text-sm font-semibold text-white">Ірина</p><p class="text-xs text-slate-400">Волонтерський фонд</p></div>
+
+              </figcaption>
+
+            </figure>
+
           </div>
-          <blockquote class="text-sm leading-6 text-slate-300">«Зручно, що можна відразу отримати рахунок для безготівкової оплати. ABS пластик міцний, деталі сіли ідеально.»</blockquote>
-          <footer class="mt-4 text-xs text-slate-400">Ірина, волонтерський фонд</footer>
-        </article>
+          <div class="swiper-slide h-auto" role="group" aria-roledescription="слайд" aria-label="4 з 6">
+
+            <figure class="flex h-full flex-col rounded-xl border border-white/10 bg-[#121824] p-6 transition duration-200 hover:border-cyan-300/30">
+
+              <div class="mb-4 flex gap-1 text-cyan-300" role="img" aria-label="Оцінка: 5 з 5 зірок">
+
+                <i data-lucide="star" class="h-4 w-4 fill-current" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 fill-current" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 fill-current" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 fill-current" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 fill-current" aria-hidden="true"></i>
+
+              </div>
+
+              <blockquote class="text-sm leading-6 text-slate-300">«Друкували прототип корпусу для нашого стартапу за одну ніч. Отримав розрахунок ще до обіду, а готову деталь — через два дні. Дуже рекомендую.»</blockquote>
+
+              <figcaption class="mt-auto flex items-center gap-3 pt-5">
+
+                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=96&h=96&q=80" alt="Портрет клієнта Дмитро" loading="lazy" decoding="async" class="h-10 w-10 shrink-0 rounded-full border border-white/10 object-cover">
+
+                <div><p class="text-sm font-semibold text-white">Дмитро</p><p class="text-xs text-slate-400">Засновник стартапу</p></div>
+
+              </figcaption>
+
+            </figure>
+
+          </div>
+          <div class="swiper-slide h-auto" role="group" aria-roledescription="слайд" aria-label="5 з 6">
+
+            <figure class="flex h-full flex-col rounded-xl border border-white/10 bg-[#121824] p-6 transition duration-200 hover:border-cyan-300/30">
+
+              <div class="mb-4 flex gap-1 text-cyan-300" role="img" aria-label="Оцінка: 5 з 5 зірок">
+
+                <i data-lucide="star" class="h-4 w-4 fill-current" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 fill-current" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 fill-current" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 fill-current" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 fill-current" aria-hidden="true"></i>
+
+              </div>
+
+              <blockquote class="text-sm leading-6 text-slate-300">«Замовляла персоналізований декор для весілля. Усе виглядало саме так, як на 3D-моделі. Дуже ніжна робота та приємна команда.»</blockquote>
+
+              <figcaption class="mt-auto flex items-center gap-3 pt-5">
+
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=96&h=96&q=80" alt="Портрет клієнта Софія" loading="lazy" decoding="async" class="h-10 w-10 shrink-0 rounded-full border border-white/10 object-cover">
+
+                <div><p class="text-sm font-semibold text-white">Софія</p><p class="text-xs text-slate-400">Event-дизайнер</p></div>
+
+              </figcaption>
+
+            </figure>
+
+          </div>
+          <div class="swiper-slide h-auto" role="group" aria-roledescription="слайд" aria-label="6 з 6">
+
+            <figure class="flex h-full flex-col rounded-xl border border-white/10 bg-[#121824] p-6 transition duration-200 hover:border-cyan-300/30">
+
+              <div class="mb-4 flex gap-1 text-cyan-300" role="img" aria-label="Оцінка: 5 з 5 зірок">
+
+                <i data-lucide="star" class="h-4 w-4 fill-current" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 fill-current" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 fill-current" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 fill-current" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 fill-current" aria-hidden="true"></i>
+
+              </div>
+
+              <blockquote class="text-sm leading-6 text-slate-300">«Авто-ремонт сітки врятував мою криву модель, яку інші сервіси відмовлялися брати. Деталь з Resin вийшла ідеальною для виставки.»</blockquote>
+
+              <figcaption class="mt-auto flex items-center gap-3 pt-5">
+
+                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=96&h=96&q=80" alt="Портрет клієнта Анна" loading="lazy" decoding="async" class="h-10 w-10 shrink-0 rounded-full border border-white/10 object-cover">
+
+                <div><p class="text-sm font-semibold text-white">Анна</p><p class="text-xs text-slate-400">3D-художниця</p></div>
+
+              </figcaption>
+
+            </figure>
+
+          </div>
+
+        </div>
+
+        <div class="swiper-pagination !static !mt-8"></div>
+
+        <button type="button" class="testimonials-prev absolute left-0 top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-white/10 bg-[#121824]/90 text-slate-200 shadow-lg shadow-black/30 transition duration-200 hover:border-cyan-300/50 hover:text-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 md:grid" aria-label="Попередній відгук">
+
+          <i data-lucide="chevron-left" class="h-5 w-5" aria-hidden="true"></i>
+
+        </button>
+
+        <button type="button" class="testimonials-next absolute right-0 top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-white/10 bg-[#121824]/90 text-slate-200 shadow-lg shadow-black/30 transition duration-200 hover:border-cyan-300/50 hover:text-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 md:grid" aria-label="Наступний відгук">
+
+          <i data-lucide="chevron-right" class="h-5 w-5" aria-hidden="true"></i>
+
+        </button>
+
       </div>
       <figure class="service-video">
         <div class="embed-frame embed-frame--video">
@@ -663,6 +821,76 @@
           validateField(field);
         }
       });
+    });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <script>
+    Fancybox.bind('[data-fancybox="modulon-gallery"]', {
+      animated: true,
+      showClass: "fancybox__slide--fade",
+      hideClass: "fancybox__slide--fade",
+      zoom: true,
+      Toolbar: {
+        display: {
+          left: [],
+          middle: [],
+          right: ["zoomIn", "zoomOut", "close"]
+        }
+      },
+      Images: {
+        zoom: true,
+        Pan: {
+          keepAspectRatio: true
+        }
+      },
+      wheel: "zoom",
+      captions: function (fancybox, slide) {
+        return slide.triggerEl?.getAttribute("data-caption") || "";
+      }
+    });
+  </script>  <script>
+    const reviewsSwiper = new Swiper(".testimonials-swiper", {
+      slidesPerView: 1,
+      spaceBetween: 16,
+      loop: true,
+      grabCursor: true,
+      keyboard: { enabled: true },
+      a11y: { enabled: true },
+      autoplay: {
+        delay: 3500,
+        disableOnInteraction: false,
+        pauseOnMouseEnter: true
+      },
+      pagination: {
+        el: ".testimonials-swiper .swiper-pagination",
+        clickable: true
+      },
+      navigation: {
+        nextEl: ".testimonials-next",
+        prevEl: ".testimonials-prev"
+      },
+      breakpoints: {
+        640: { slidesPerView: 2 },
+        1024: { slidesPerView: 3 }
+      }
+    });
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+  <script>
+    const typed = new Typed("#typed-text", {
+      strings: [
+        "Реальна ціна за 60 секунд.",
+        "Миттєвий розрахунок STL, OBJ та 3MF.",
+        "FDM та SLA друк будь-якої складності.",
+        "100% client-side захист файлів."
+      ],
+      typeSpeed: 50,
+      backSpeed: 30,
+      backDelay: 1500,
+      loop: true
     });
   </script>
 </body>

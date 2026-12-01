@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://advanced-landing-page-nine.vercel.app/sitemap.xml

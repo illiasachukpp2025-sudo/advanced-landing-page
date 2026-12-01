@@ -6,20 +6,31 @@
   <meta name="theme-color" content="#0b0f17">
   <meta name="description" content="Modulon — сервіс персоналізованого 3D-друку. Завантажуйте файл, обирайте матеріал та отримуйте розрахунок вартості й термінів виготовлення в реальному часі.">
   <title>Modulon — Сервіс персоналізованого 3D-друку</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="canonical" href="https://advanced-landing-page-nine.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:site_name" content="Modulon">
+  <meta property="og:title" content="Modulon — Сервіс персоналізованого 3D-друку">
+  <meta property="og:description" content="Modulon — сервіс персоналізованого 3D-друку. Завантажуйте файл, обирайте матеріал та отримуйте розрахунок вартості й термінів виготовлення в реальному часі.">
+  <meta property="og:url" content="https://advanced-landing-page-nine.vercel.app/">
+  <meta property="og:image" content="https://advanced-landing-page-nine.vercel.app/assets/images/hero_bg.webp">
+  <meta property="og:image:alt" content="Сервіс Modulon для розрахунку та замовлення 3D-друку">
+  <link rel="preload" as="image" href="assets/images/hero_bg.webp" fetchpriority="high">
+  <link rel="preconnect" href="https://unpkg.com">
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="css/tailwind.css">
   <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" />
 </head>
-<body class="overflow-x-hidden bg-[#0B0F17] font-['Inter',sans-serif] text-slate-100 antialiased selection:bg-cyan-300/30">
+<body class="overflow-x-hidden bg-[#0B0F17] font-sans text-slate-100 antialiased selection:bg-cyan-300/30">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:font-semibold focus:text-slate-950 focus:outline-none focus:ring-4 focus:ring-cyan-300">Перейти до основного вмісту</a>
   <header class="sticky top-0 z-50 border-b border-white/10 bg-[#121824]/95 backdrop-blur-xl">
     <div class="mx-auto flex max-w-screen-2xl items-center justify-between gap-3 px-4 py-2 sm:gap-4 sm:px-6 sm:py-3 lg:px-8">
-      <a href="#" class="inline-flex shrink-0 items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300" aria-label="Modulon — на головну">
-        <img src="assets/icons/logo-Photoroom.png" alt="Modulon" class="h-9 w-[4.5rem] object-contain sm:h-12 sm:w-24">
+      <a href="/" class="inline-flex shrink-0 items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300" aria-label="Modulon — на головну">
+        <picture>
+          <source type="image/avif" srcset="assets/images/optimized/logo-header.avif">
+          <img src="assets/images/optimized/logo-header.webp" alt="Modulon" width="224" height="128" decoding="async" class="h-9 w-[3.9375rem] object-contain sm:h-12 sm:w-[5.25rem]">
+        </picture>
       </a>
       <nav class="hidden items-center gap-6 lg:flex" aria-label="Головна навігація">
         <a href="#calculator" class="rounded-lg text-sm text-slate-300 transition hover:text-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300">Калькулятор</a>
@@ -29,9 +40,9 @@
         <a href="#faq" class="rounded-lg text-sm text-slate-300 transition hover:text-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300">FAQ</a>
       </nav>
       <div class="hidden items-center gap-4 sm:flex">
-        <button type="button" class="rounded-lg px-2 py-2 text-xs font-semibold text-slate-300 transition duration-200 hover:bg-white/5 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#121824]" aria-label="Мова сайту: українська">UA <span class="text-slate-600">/ EN</span></button>
-        <a href="#calculator" class="inline-flex h-10 items-center gap-2 rounded-lg border border-white/10 px-3 text-sm text-slate-300 transition duration-200 hover:border-cyan-300/40 hover:bg-cyan-300/[0.06] hover:text-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#121824]" aria-label="Кошик">
-          <i data-lucide="shopping-bag" class="h-4 w-4" aria-hidden="true"></i>
+        <span lang="uk" class="text-xs font-semibold text-slate-300">UA</span>
+        <a href="#calculator" class="inline-flex h-10 items-center gap-2 rounded-lg border border-white/10 px-3 text-sm text-slate-300 transition duration-200 hover:border-cyan-300/40 hover:bg-cyan-300/[0.06] hover:text-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#121824]" aria-label="Перейти до калькулятора вартості">
+          <i data-lucide="calculator" class="h-4 w-4" aria-hidden="true"></i>
         </a>
       </div>
       <a href="#upload" class="hidden min-h-12 items-center gap-2 rounded-lg bg-[#0066FF] px-4 text-sm font-semibold text-white shadow-lg shadow-blue-950/30 transition duration-200 hover:bg-blue-500 hover:shadow-xl hover:shadow-blue-950/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#121824] sm:inline-flex">
@@ -40,7 +51,7 @@
       <a href="#upload" class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[#0066FF] text-white shadow-lg shadow-blue-950/30 transition duration-200 hover:bg-blue-500 hover:shadow-xl hover:shadow-blue-950/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#121824] sm:hidden" aria-label="Завантажити модель">
         <i data-lucide="upload" class="h-4 w-4" aria-hidden="true"></i>
       </a>
-      <details class="relative sm:hidden">
+      <details class="relative lg:hidden">
         <summary class="grid h-9 w-9 cursor-pointer list-none place-items-center rounded-lg border border-white/10 text-slate-200 transition hover:border-cyan-300/40 hover:text-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 [&::-webkit-details-marker]:hidden">
           <span class="sr-only">Відкрити меню</span><i data-lucide="menu" class="h-5 w-5" aria-hidden="true"></i>
         </summary>
@@ -51,7 +62,7 @@
           <a class="rounded-lg px-3 py-2 text-sm text-slate-200 transition hover:bg-cyan-300/10 hover:text-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300" href="#portfolio">Послуги</a>
           <a class="rounded-lg px-3 py-2 text-sm text-slate-200 transition hover:bg-cyan-300/10 hover:text-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300" href="#faq">FAQ</a>
           <div class="mt-1 flex items-center justify-between border-t border-white/10 px-3 pt-3 text-xs text-slate-400">
-            <span>Мова: UA / EN</span><a href="#calculator" class="inline-flex items-center gap-1.5" aria-label="Кошик"><i data-lucide="shopping-bag" class="h-4 w-4" aria-hidden="true"></i>Кошик</a>
+            <span lang="uk">Мова: українська</span><a href="#calculator" class="inline-flex items-center gap-1.5" aria-label="Перейти до калькулятора вартості"><i data-lucide="calculator" class="h-4 w-4" aria-hidden="true"></i>Калькулятор</a>
           </div>
           <a class="mt-1 rounded-lg bg-[#0066FF] px-3 py-2.5 text-center text-sm font-semibold text-white shadow-lg shadow-blue-950/30 transition duration-200 hover:bg-blue-500 hover:shadow-xl hover:shadow-blue-950/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#121824]" href="#upload">Завантажити 3D-модель</a>
         </nav>
@@ -59,27 +70,21 @@
     </div>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <section class="relative isolate overflow-hidden border-b border-white/5" aria-labelledby="hero-title">
-      <div class="pointer-events-none absolute inset-0 z-0 hidden overflow-hidden bg-[#0B0F17] md:block">
-        <video class="h-full w-full object-contain opacity-55 md:object-cover" autoplay muted loop playsinline poster="assets/images/hero_bg.webp" aria-hidden="true">
-          <source src="assets/videos/video_content.mp4" type="video/mp4">
-        </video>
-      </div>
+      <div class="pointer-events-none absolute inset-0 z-0 hidden overflow-hidden bg-[#0B0F17] bg-cover bg-center opacity-55 md:block" style="background-image: url('assets/images/hero_bg.webp')" aria-hidden="true"></div>
       <div class="pointer-events-none absolute inset-0 z-[1] hidden bg-gradient-to-r from-[#0B0F17]/55 via-[#0B0F17]/35 to-[#0B0F17]/45 md:block" aria-hidden="true"></div>
       <div class="pointer-events-none absolute -right-40 -top-40 -z-10 h-[34rem] w-[34rem] rounded-full bg-blue-600/15 blur-[120px]"></div>
       <div class="pointer-events-none absolute -bottom-48 left-1/4 -z-10 h-96 w-96 rounded-full bg-cyan-400/10 blur-[120px]"></div>
       <div class="relative z-10 mx-auto grid max-w-7xl items-center gap-8 px-4 py-12 sm:px-6 sm:py-16 md:gap-12 md:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:px-8 lg:py-24">
         <div class="relative isolate -mx-4 overflow-hidden px-4 py-6 sm:-mx-6 sm:px-6 sm:py-8 md:mx-0 md:overflow-visible md:px-0 md:py-0">
-          <video class="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover object-[70%_center] opacity-55 md:hidden" autoplay muted loop playsinline poster="assets/images/hero_bg.webp" aria-hidden="true">
-            <source src="assets/videos/video_content.mp4" type="video/mp4">
-          </video>
+          <div class="pointer-events-none absolute inset-0 z-0 bg-cover bg-[70%_center] opacity-55 md:hidden" style="background-image: url('assets/images/hero_bg.webp')" aria-hidden="true"></div>
           <div class="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-[#0B0F17]/50 via-[#0B0F17]/55 to-[#0B0F17]/90 md:hidden" aria-hidden="true"></div>
           <div class="relative z-10">
           <p class="mb-5 inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/[0.06] px-3 py-1.5 text-xs font-semibold tracking-wide text-cyan-200">
             <span class="h-1.5 w-1.5 rounded-full bg-cyan-300 shadow-[0_0_10px_#00E5FF]"></span>Modulon · персоналізований 3D-друк
           </p>
-          <h1 id="hero-title" class="max-w-2xl text-3xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-4xl lg:text-5xl" aria-label="Твоя 3D-модель. Реальна ціна за 60 секунд.">Твоя 3D-модель. <br class="hidden sm:inline"><span id="typed-text" class="text-[#00E5FF]" aria-hidden="true"></span><span class="sr-only">Реальна ціна за 60 секунд.</span></h1>
+          <h1 id="hero-title" class="max-w-2xl text-3xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-4xl lg:text-5xl">Твоя 3D-модель. <br class="hidden sm:inline"><span id="hero-typed-text" class="inline-block min-h-[3.3em] align-top text-[#00E5FF] sm:min-h-[2.2em]" aria-hidden="true">Реальна ціна за 60 секунд.</span><span class="sr-only">Реальна ціна за 60 секунд.</span></h1>
           <p class="mt-6 max-w-xl text-base leading-7 text-slate-400 sm:text-lg">Завантажуй файл, обирай матеріал та отримуй точний розрахунок вартості й термінів виготовлення в реальному часі — без дзвінків та очікування.</p>
           <a href="#upload" class="mt-9 inline-flex min-h-12 w-full max-w-full min-w-0 items-center justify-center gap-2 rounded-lg bg-[#0066FF] px-4 py-3 text-center font-bold text-white shadow-lg shadow-blue-950/30 transition duration-200 hover:bg-blue-500 hover:shadow-xl hover:shadow-blue-950/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0F17] sm:w-auto sm:px-6">
             <span class="min-w-0 whitespace-normal">Розрахувати вартість за 1 хвилину</span><i data-lucide="arrow-up-right" class="h-4 w-4 shrink-0" aria-hidden="true"></i>
@@ -89,13 +94,13 @@
             <span class="inline-flex items-center gap-2"><i data-lucide="shield-check" class="h-4 w-4 text-cyan-300" aria-hidden="true"></i>Client-side захист IP</span>
             <span class="inline-flex items-center gap-2"><i data-lucide="clock-3" class="h-4 w-4 text-cyan-300" aria-hidden="true"></i>Ціна за 60 секунд</span>
           </div>
-          <p class="mt-4 text-xs text-slate-500">STL, OBJ, 3MF · Аналіз у браузері</p>
+          <p class="mt-4 text-xs text-slate-400">STL, OBJ, 3MF · Аналіз у браузері</p>
           </div>
         </div>
 
         <article id="upload" class="relative rounded-xl border border-white/10 bg-[#121824]/50 p-3 shadow-lg shadow-black/30 backdrop-blur-md sm:p-5" aria-labelledby="upload-title">
           <div class="mb-3 flex items-center justify-between px-1">
-            <div><p class="text-xs font-medium uppercase tracking-[0.18em] text-slate-500">Modulon</p><h2 id="upload-title" class="mt-1 text-sm font-semibold text-slate-100">Завантаження 3D-моделі</h2></div>
+            <div><p class="text-xs font-medium uppercase tracking-[0.18em] text-slate-400">Modulon</p><h2 id="upload-title" class="mt-1 text-sm font-semibold text-slate-100">Завантаження 3D-моделі</h2></div>
             <span class="inline-flex items-center gap-1.5 rounded-full border border-cyan-300/20 bg-cyan-300/[0.06] px-2.5 py-1 text-xs text-cyan-200"><i data-lucide="lock-keyhole" class="h-3 w-3" aria-hidden="true"></i>Client-side</span>
           </div>
           <label id="drop-zone" for="model-file" class="group relative flex min-h-[230px] cursor-pointer flex-col items-center justify-center overflow-hidden rounded-xl border border-dashed border-white/40 bg-[#0B0F17]/20 p-5 text-center transition duration-200 hover:border-cyan-300/70 hover:bg-[#0066FF]/10 focus-within:ring-2 focus-within:ring-cyan-300 sm:min-h-[270px] sm:p-6">
@@ -104,13 +109,13 @@
             <span class="relative z-10 mt-1 text-sm text-slate-300">STL, OBJ або 3MF</span>
             <span class="relative z-10 mt-4 inline-flex min-h-12 items-center justify-center rounded-lg bg-[#0066FF] px-6 text-sm font-semibold text-white shadow-lg shadow-blue-950/30 transition duration-200 group-hover:bg-blue-500 group-hover:shadow-xl group-hover:shadow-blue-950/30">Завантажити</span>
             <input id="model-file" type="file" accept=".stl,.obj,.3mf,model/stl,model/obj,application/vnd.ms-package.3dmanufacturing-3dmodel+xml" class="sr-only">
-            <div class="pointer-events-none absolute bottom-4 left-4 right-4 hidden justify-between font-['JetBrains_Mono',monospace] text-xs text-slate-500 sm:flex"><span>X <span class="text-cyan-300">—</span> mm</span><span>Y <span class="text-cyan-300">—</span> mm</span><span>Z <span class="text-cyan-300">—</span> mm</span></div>
+            <div class="pointer-events-none absolute bottom-4 left-4 right-4 hidden justify-between font-['JetBrains_Mono',monospace] text-xs text-slate-400 sm:flex"><span>X <span class="text-cyan-300">—</span> mm</span><span>Y <span class="text-cyan-300">—</span> mm</span><span>Z <span class="text-cyan-300">—</span> mm</span></div>
           </label>
           <p id="upload-status" class="mt-3 min-h-5 text-center text-xs text-slate-400" aria-live="polite">Файл не завантажується на сервер.</p>
           <div class="mt-3 text-center">
             <a id="upload-calculator-link" href="#calculator" class="hidden min-h-12 items-center justify-center rounded-lg border border-cyan-300/30 bg-cyan-300/[0.06] px-4 py-3 text-sm font-semibold text-cyan-200 transition hover:border-cyan-300/60 hover:bg-cyan-300/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300">Перейти до калькулятора вартості 3D-друку</a>
           </div>
-          <div class="mt-3 flex items-center justify-between border-t border-white/[0.07] pt-3 text-xs text-slate-500"><span class="inline-flex items-center gap-1.5"><i data-lucide="hard-drive" class="h-3.5 w-3.5" aria-hidden="true"></i>STL · OBJ · 3MF</span><span class="inline-flex items-center gap-1.5"><i data-lucide="scan-line" class="h-3.5 w-3.5" aria-hidden="true"></i>Аналіз геометрії</span></div>
+          <div class="mt-3 flex items-center justify-between border-t border-white/[0.07] pt-3 text-xs text-slate-400"><span class="inline-flex items-center gap-1.5"><i data-lucide="hard-drive" class="h-3.5 w-3.5" aria-hidden="true"></i>STL · OBJ · 3MF</span><span class="inline-flex items-center gap-1.5"><i data-lucide="scan-line" class="h-3.5 w-3.5" aria-hidden="true"></i>Аналіз геометрії</span></div>
         </article>
       </div>
     </section>
@@ -143,21 +148,21 @@
           <p class="max-w-md text-sm leading-6 text-slate-400">Завантаж 3D-модель, налаштуй параметри друку та переглянь попередню оцінку вартості.</p>
         </div>
 
-        <form id="quote-form" data-modulon-widget class="grid items-start gap-5 lg:grid-cols-[minmax(0,1.45fr)_minmax(18rem,0.75fr)]" aria-label="Параметри розрахунку вартості 3D-друку">
-          <div class="space-y-5">
+        <form id="quote-form" data-modulon-widget class="grid min-w-0 items-start gap-5 lg:grid-cols-[minmax(0,1.45fr)_minmax(18rem,0.75fr)]" aria-label="Параметри розрахунку вартості 3D-друку">
+          <div class="min-w-0 space-y-5">
             <article class="rounded-xl border border-white/10 bg-[#121824] p-4 sm:p-6" aria-labelledby="quote-model-title">
               <div class="mb-5">
                 <h3 id="quote-model-title" class="font-semibold text-white">3D-модель</h3>
-                <p class="mt-1 text-sm text-slate-400">Завантаж файл STL, OBJ або 3MF для попереднього перегляду.</p>
+                <p class="mt-1 text-sm text-slate-400">Автоматичний розрахунок поки підтримує STL. OBJ та 3MF можна передати для ручної оцінки.</p>
               </div>
 
               <label id="quote-drop-zone" for="quote-model-file" class="group flex min-h-36 cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-white/30 bg-[#0B0F17]/60 p-5 text-center transition hover:border-cyan-300/70 hover:bg-[#0066FF]/[0.06] focus-within:ring-2 focus-within:ring-cyan-300">
                 <span class="grid h-11 w-11 place-items-center rounded-xl border border-cyan-300/20 bg-[#0066FF]/10 text-cyan-300"><i data-lucide="upload-cloud" class="h-5 w-5" aria-hidden="true"></i></span>
                 <span class="mt-3 text-sm font-semibold text-white">Перетягни файл сюди або натисни, щоб обрати</span>
-                <span class="mt-1 text-xs text-slate-400">STL · OBJ · 3MF</span>
-                <input id="quote-model-file" name="quote-model-file" type="file" accept=".stl,.obj,.3mf" aria-describedby="quote-file-error" class="sr-only">
+                <span class="mt-1 text-xs text-slate-400">STL для автоаналізу · OBJ/3MF для ручної оцінки</span>
+                <input id="quote-model-file" name="quote-model-file" type="file" accept=".stl,.obj,.3mf" required aria-describedby="quote-file-error" class="sr-only">
               </label>
-              <p id="quote-file-error" class="mt-2 hidden rounded-lg border border-rose-400/20 bg-rose-400/[0.08] px-3 py-2 text-sm text-rose-300" role="alert">Оберіть файл STL, OBJ або 3MF.</p>
+              <p id="quote-file-error" class="mt-2 hidden rounded-lg border border-rose-400/20 bg-rose-400/[0.08] px-3 py-2 text-sm text-rose-300" role="alert">Оберіть файл для аналізу.</p>
 
               <div class="mt-4 grid gap-4 md:grid-cols-[1.2fr_0.8fr]">
                 <figure class="relative overflow-hidden rounded-xl border border-white/10 bg-[#0B0F17]" aria-labelledby="quote-preview-caption">
@@ -165,12 +170,12 @@
                     Ваш браузер не підтримує елемент canvas для попереднього перегляду моделі.
                   </canvas>
                   <div class="pointer-events-none absolute inset-0 grid place-items-center" aria-hidden="true">
-                    <div class="text-center text-slate-500">
+                    <div class="text-center text-slate-400">
                       <i data-lucide="box" class="mx-auto h-10 w-10 text-cyan-300/60"></i>
-                      <p class="mt-2 text-xs">Прев’ю моделі з’явиться тут</p>
+                      <p class="mt-2 text-xs">3D-перегляд моделі поки недоступний</p>
                     </div>
                   </div>
-                  <figcaption id="quote-preview-caption" class="border-t border-white/[0.07] px-3 py-2 text-xs text-slate-500">3D-прев’ю · обертання та масштабування буде доступне після завантаження</figcaption>
+                  <figcaption id="quote-preview-caption" class="border-t border-white/[0.07] px-3 py-2 text-xs text-slate-400">Автоматично визначаються об’єм і габарити STL-моделі.</figcaption>
                 </figure>
 
                 <div class="rounded-xl border border-white/10 bg-[#0B0F17]/60 p-4">
@@ -181,14 +186,14 @@
                       <dt class="mb-2 text-slate-400">Габарити</dt>
                       <dd>
                         <dl class="space-y-2 font-['JetBrains_Mono',monospace] text-xs">
-                          <div class="flex justify-between gap-3"><dt class="text-slate-500">X</dt><dd id="quote-size-x" class="text-slate-200">— мм</dd></div>
-                          <div class="flex justify-between gap-3"><dt class="text-slate-500">Y</dt><dd id="quote-size-y" class="text-slate-200">— мм</dd></div>
-                          <div class="flex justify-between gap-3"><dt class="text-slate-500">Z</dt><dd id="quote-size-z" class="text-slate-200">— мм</dd></div>
+                          <div class="flex justify-between gap-3"><dt class="text-slate-400">X</dt><dd id="quote-size-x" class="text-slate-200">— мм</dd></div>
+                          <div class="flex justify-between gap-3"><dt class="text-slate-400">Y</dt><dd id="quote-size-y" class="text-slate-200">— мм</dd></div>
+                          <div class="flex justify-between gap-3"><dt class="text-slate-400">Z</dt><dd id="quote-size-z" class="text-slate-200">— мм</dd></div>
                         </dl>
                       </dd>
                     </div>
                   </dl>
-                  <p id="quote-geometry-status" class="mt-4 border-t border-white/[0.07] pt-3 text-xs text-slate-500" aria-live="polite">Очікуємо на файл для аналізу.</p>
+                  <p id="quote-geometry-status" class="mt-4 border-t border-white/[0.07] pt-3 text-xs text-slate-400" aria-live="polite">Очікуємо на файл для аналізу.</p>
                 </div>
               </div>
             </article>
@@ -198,12 +203,12 @@
 
               <fieldset>
                 <legend class="mb-3 text-sm font-medium text-slate-200">Технологія друку</legend>
-                <div class="grid grid-cols-2 gap-3">
-                  <label for="quote-technology-fdm" class="flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border border-white/10 bg-[#0B0F17] px-4 py-3 text-sm text-slate-200 transition hover:border-cyan-300/50 has-[:checked]:border-cyan-300/50 has-[:checked]:bg-cyan-300/[0.06]">
+                <div class="grid gap-3 sm:grid-cols-2">
+                  <label for="quote-technology-fdm" class="flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border border-[#58677B] bg-[#0B0F17] px-4 py-3 text-sm text-slate-200 transition hover:border-cyan-300/50 has-[:checked]:border-cyan-300/50 has-[:checked]:bg-cyan-300/[0.06]">
                     <input id="quote-technology-fdm" name="quote-technology" type="radio" value="fdm" checked class="h-4 w-4 accent-cyan-300">
                     <span><span class="block font-semibold text-white">FDM</span><span class="text-xs text-slate-400">Пластикова нитка</span></span>
                   </label>
-                  <label for="quote-technology-sla" class="flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border border-white/10 bg-[#0B0F17] px-4 py-3 text-sm text-slate-200 transition hover:border-cyan-300/50 has-[:checked]:border-cyan-300/50 has-[:checked]:bg-cyan-300/[0.06]">
+                  <label for="quote-technology-sla" class="flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border border-[#58677B] bg-[#0B0F17] px-4 py-3 text-sm text-slate-200 transition hover:border-cyan-300/50 has-[:checked]:border-cyan-300/50 has-[:checked]:bg-cyan-300/[0.06]">
                     <input id="quote-technology-sla" name="quote-technology" type="radio" value="sla" class="h-4 w-4 accent-cyan-300">
                     <span><span class="block font-semibold text-white">SLA</span><span class="text-xs text-slate-400">Фотополімерна смола</span></span>
                   </label>
@@ -213,33 +218,33 @@
               <fieldset>
                 <legend class="mb-3 text-sm font-medium text-slate-200">Тип матеріалу</legend>
                 <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                  <label for="quote-material-pla" data-material="PLA" class="material-option cursor-pointer rounded-lg border border-cyan-300/40 bg-cyan-300/[0.07] p-3 transition hover:border-cyan-300 focus-within:ring-2 focus-within:ring-cyan-300">
+                  <label for="quote-material-pla" class="material-option cursor-pointer rounded-lg border border-[#58677B] bg-[#0B0F17] p-3 transition hover:border-cyan-300/60 has-[:checked]:border-cyan-300/50 has-[:checked]:bg-cyan-300/[0.07] focus-within:ring-2 focus-within:ring-cyan-300">
                     <input id="quote-material-pla" name="quote-material" type="radio" value="PLA" checked class="h-4 w-4 accent-cyan-300">
                     <span class="mt-2 block text-sm font-semibold text-white">PLA</span><span class="text-xs text-slate-400">Декор, макети</span>
                   </label>
-                  <label for="quote-material-petg" data-material="PETG" class="material-option cursor-pointer rounded-lg border border-white/10 bg-[#0B0F17] p-3 transition hover:border-cyan-300/60 focus-within:ring-2 focus-within:ring-cyan-300">
+                  <label for="quote-material-petg" class="material-option cursor-pointer rounded-lg border border-[#58677B] bg-[#0B0F17] p-3 transition hover:border-cyan-300/60 has-[:checked]:border-cyan-300/50 has-[:checked]:bg-cyan-300/[0.07] focus-within:ring-2 focus-within:ring-cyan-300">
                     <input id="quote-material-petg" name="quote-material" type="radio" value="PETG" class="h-4 w-4 accent-cyan-300">
                     <span class="mt-2 block text-sm font-semibold text-white">PETG</span><span class="text-xs text-slate-400">Міцні деталі</span>
                   </label>
-                  <label for="quote-material-abs" data-material="ABS" class="material-option cursor-pointer rounded-lg border border-white/10 bg-[#0B0F17] p-3 transition hover:border-cyan-300/60 focus-within:ring-2 focus-within:ring-cyan-300">
+                  <label for="quote-material-abs" class="material-option cursor-pointer rounded-lg border border-[#58677B] bg-[#0B0F17] p-3 transition hover:border-cyan-300/60 has-[:checked]:border-cyan-300/50 has-[:checked]:bg-cyan-300/[0.07] focus-within:ring-2 focus-within:ring-cyan-300">
                     <input id="quote-material-abs" name="quote-material" type="radio" value="ABS" class="h-4 w-4 accent-cyan-300">
                     <span class="mt-2 block text-sm font-semibold text-white">ABS</span><span class="text-xs text-slate-400">Термостійкий</span>
                   </label>
-                  <label for="quote-material-resin" data-material="Resin" class="material-option cursor-pointer rounded-lg border border-white/10 bg-[#0B0F17] p-3 transition hover:border-cyan-300/60 focus-within:ring-2 focus-within:ring-cyan-300">
+                  <label for="quote-material-resin" class="material-option cursor-pointer rounded-lg border border-[#58677B] bg-[#0B0F17] p-3 transition hover:border-cyan-300/60 has-[:checked]:border-cyan-300/50 has-[:checked]:bg-cyan-300/[0.07] focus-within:ring-2 focus-within:ring-cyan-300">
                     <input id="quote-material-resin" name="quote-material" type="radio" value="Resin" class="h-4 w-4 accent-cyan-300">
                     <span class="mt-2 block text-sm font-semibold text-white">Resin</span><span class="text-xs text-slate-400">Деталізація</span>
                   </label>
                 </div>
-                <p id="material-note" class="mt-3 text-xs text-slate-500" aria-live="polite">PLA — декор та макети.</p>
+                <p id="material-note" class="mt-3 text-xs text-slate-400" aria-live="polite">PLA — декор та макети.</p>
               </fieldset>
 
               <fieldset>
                 <legend class="mb-3 text-sm font-medium text-slate-200">Висота шару</legend>
-                <div class="grid grid-cols-2 gap-3">
-                  <label for="quote-layer-01" class="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border border-white/10 bg-[#0B0F17] px-4 py-2 text-sm text-slate-200 transition hover:border-cyan-300/50 has-[:checked]:border-cyan-300/50 has-[:checked]:bg-cyan-300/[0.06]">
+                <div class="grid gap-3 sm:grid-cols-2">
+                  <label for="quote-layer-01" class="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border border-[#58677B] bg-[#0B0F17] px-4 py-2 text-sm text-slate-200 transition hover:border-cyan-300/50 has-[:checked]:border-cyan-300/50 has-[:checked]:bg-cyan-300/[0.06]">
                     <input id="quote-layer-01" name="quote-layer-height" type="radio" value="0.1" checked class="h-4 w-4 accent-cyan-300">0.1 мм · висока деталізація
                   </label>
-                  <label for="quote-layer-02" class="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border border-white/10 bg-[#0B0F17] px-4 py-2 text-sm text-slate-200 transition hover:border-cyan-300/50 has-[:checked]:border-cyan-300/50 has-[:checked]:bg-cyan-300/[0.06]">
+                  <label for="quote-layer-02" class="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border border-[#58677B] bg-[#0B0F17] px-4 py-2 text-sm text-slate-200 transition hover:border-cyan-300/50 has-[:checked]:border-cyan-300/50 has-[:checked]:bg-cyan-300/[0.06]">
                     <input id="quote-layer-02" name="quote-layer-height" type="radio" value="0.2" class="h-4 w-4 accent-cyan-300">0.2 мм · стандарт
                   </label>
                 </div>
@@ -252,7 +257,7 @@
                 </div>
                 <input id="quote-infill" name="quote-infill" type="range" min="20" max="100" step="10" value="20" list="quote-infill-markers" class="h-2 w-full cursor-pointer accent-cyan-300">
                 <datalist id="quote-infill-markers"><option value="20" label="20%"></option><option value="50" label="50%"></option><option value="100" label="100%"></option></datalist>
-                <div class="mt-2 flex justify-between text-xs text-slate-500"><span>20%</span><span>50%</span><span>100%</span></div>
+                <div class="mt-2 flex justify-between text-xs text-slate-400"><span>20%</span><span>50%</span><span>100%</span></div>
               </div>
 
               <fieldset>
@@ -267,9 +272,9 @@
               <div class="border-t border-white/[0.07] pt-5">
                 <div class="flex flex-wrap items-center justify-between gap-3">
                   <label for="quote-quantity" class="text-sm font-medium text-slate-200">Кількість екземплярів</label>
-                  <div class="inline-flex items-center rounded-lg border border-white/10 bg-[#0B0F17]">
+                  <div class="inline-flex items-center rounded-lg border border-[#58677B] bg-[#0B0F17]">
                     <button id="quote-quantity-decrease" type="button" class="grid h-11 w-11 place-items-center rounded-l-lg text-lg text-slate-200 transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300" aria-label="Зменшити кількість">−</button>
-                    <input id="quote-quantity" name="quote-quantity" type="number" min="1" max="1000" step="1" value="1" required inputmode="numeric" aria-describedby="quote-quantity-error" class="h-11 w-16 border-x border-white/10 bg-transparent text-center font-['JetBrains_Mono',monospace] text-sm text-white focus:outline-none focus:ring-2 focus:ring-inset focus:ring-cyan-300">
+                    <input id="quote-quantity" name="quote-quantity" type="number" min="1" max="1000" step="1" value="1" required inputmode="numeric" aria-describedby="quote-quantity-error" class="h-11 w-16 border-x border-[#58677B] bg-transparent text-center font-['JetBrains_Mono',monospace] text-sm text-white focus:outline-none focus:ring-2 focus:ring-inset focus:ring-cyan-300">
                     <button id="quote-quantity-increase" type="button" class="grid h-11 w-11 place-items-center rounded-r-lg text-lg text-slate-200 transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300" aria-label="Збільшити кількість">+</button>
                   </div>
                 </div>
@@ -279,7 +284,7 @@
             </article>
           </div>
 
-          <aside class="flex flex-col rounded-xl border border-blue-400/20 bg-[#121824] p-5 sm:p-6 lg:sticky lg:top-24" aria-labelledby="price-title">
+          <aside class="min-w-0 flex flex-col rounded-xl border border-blue-400/20 bg-[#121824] p-5 sm:p-6 lg:sticky lg:top-24" aria-labelledby="price-title">
             <div class="flex items-center justify-between">
               <h3 id="price-title" class="font-semibold text-white">Деталізація вартості</h3>
               <i data-lucide="receipt" class="h-5 w-5 text-cyan-300" aria-hidden="true"></i>
@@ -290,19 +295,19 @@
               <div class="flex justify-between gap-4"><dt class="text-slate-400">Постобробка</dt><dd id="price-finish" class="font-['JetBrains_Mono',monospace] text-slate-200">—</dd></div>
               <div class="flex justify-between gap-4"><dt class="text-slate-400">Знижка за кількість</dt><dd id="quote-price-discount" class="font-['JetBrains_Mono',monospace] text-slate-200">—</dd></div>
               <div class="border-t border-white/10 pt-4">
-                <div class="flex items-end justify-between gap-3">
+                <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
                   <dt class="font-medium text-white">Разом</dt>
-                  <dd><output id="price-total" for="quote-quantity" class="font-['JetBrains_Mono',monospace] text-3xl font-medium tracking-tight text-cyan-300 break-words text-right" aria-live="polite">—</output></dd>
+                  <dd><output id="price-total" for="quote-quantity" class="font-['JetBrains_Mono',monospace] text-3xl font-medium tracking-tight text-cyan-300 break-words text-right">—</output></dd>
                 </div>
               </div>
             </dl>
-            <p class="mt-4 text-xs leading-5 text-slate-500">Попередня оцінка враховує геометрію моделі, матеріал, якість та постобробку.</p>
-            <button id="quote-submit" type="button" class="mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#0066FF] px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-950/30 transition duration-200 hover:bg-blue-500 hover:shadow-xl hover:shadow-blue-950/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#121824]">Оформити замовлення<i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></button>
+            <p class="mt-4 text-xs leading-5 text-slate-400">Попередня оцінка враховує геометрію моделі, матеріал, якість та постобробку.</p>
+            <button id="quote-submit" type="button" class="mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#0066FF] px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-950/30 transition duration-200 hover:bg-blue-500 hover:shadow-xl hover:shadow-blue-950/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#121824]">Перейти до форми заявки<i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></button>
             <p id="quote-live-status" class="mt-3 min-h-5 text-center text-xs text-slate-400" aria-live="polite">Підсумок оновиться після аналізу моделі.</p>
-            <p class="mt-2 text-center text-xs text-slate-500"><i data-lucide="lock" class="mr-1 inline h-3 w-3" aria-hidden="true"></i>Файл залишається на пристрої.</p>
+            <p class="mt-2 text-center text-xs text-slate-400"><i data-lucide="lock" class="mr-1 inline h-3 w-3" aria-hidden="true"></i>Файл залишається на пристрої.</p>
           </aside>
 
-          <div class="space-y-2 lg:col-span-2" aria-label="Повідомлення про файл і габарити">
+          <div class="min-w-0 space-y-2 lg:col-span-2">
             <p id="quote-dimensions-warning" class="hidden rounded-lg border border-amber-300/20 bg-amber-300/[0.06] px-4 py-3 text-sm text-amber-200" role="status">Габарити моделі перевищують максимальний розмір області друку.</p>
           </div>
         </form>
@@ -313,20 +318,32 @@
       <div class="mb-9 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between"><div><p class="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300">Матеріали для 3D-друку</p><h2 id="materials-title" class="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">Обери свій матеріал</h2></div><p class="max-w-md text-sm leading-6 text-slate-400">PLA — декор та макети, PETG — міцні кріплення, ABS — термостійкі корпуси. Resin — висока деталізація.</p></div>
       <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <article class="group overflow-hidden rounded-xl border border-white/10 bg-[#121824] transition hover:-translate-y-1 hover:border-cyan-300/30">
-          <img src="assets/images/PLA.jpg" alt="Котушки PLA-пластику різних кольорів" loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover transition duration-200 group-hover:scale-[1.02]">
-          <div class="p-5"><div class="flex items-center justify-between"><h3 class="text-lg font-semibold text-white">PLA</h3><span class="rounded-md bg-[#0066FF]/10 px-2 py-1 text-xs font-semibold text-cyan-200">FDM</span></div><p class="mt-2 text-sm text-slate-400">Декор та макети.</p><div class="mt-5 flex items-center justify-between border-t border-white/[0.07] pt-4 text-xs"><span class="text-slate-500">Застосування</span><span class="text-slate-300">Декор · макети</span></div></div>
+          <picture>
+            <source type="image/avif" srcset="assets/images/optimized/mat-pla-320.avif 320w, assets/images/optimized/mat-pla-400.avif 400w" sizes="(min-width: 1280px) 292px, (min-width: 1024px) calc((100vw - 7rem) / 4), (min-width: 640px) calc((100vw - 4rem) / 2), calc(100vw - 2rem)">
+            <img src="assets/images/optimized/mat-pla-400.webp" srcset="assets/images/optimized/mat-pla-320.webp 320w, assets/images/optimized/mat-pla-400.webp 400w" sizes="(min-width: 1280px) 292px, (min-width: 1024px) calc((100vw - 7rem) / 4), (min-width: 640px) calc((100vw - 4rem) / 2), calc(100vw - 2rem)" alt="Котушки PLA-пластику різних кольорів" width="400" height="300" loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover transition duration-200 group-hover:scale-[1.02]">
+          </picture>
+          <div class="p-5"><div class="flex items-center justify-between"><h3 class="text-lg font-semibold text-white">PLA</h3><span class="rounded-md bg-[#0066FF]/10 px-2 py-1 text-xs font-semibold text-cyan-200">FDM</span></div><p class="mt-2 text-sm text-slate-400">Декор та макети.</p><div class="mt-5 flex items-center justify-between border-t border-white/[0.07] pt-4 text-xs"><span class="text-slate-400">Застосування</span><span class="text-slate-300">Декор · макети</span></div></div>
         </article>
         <article class="group overflow-hidden rounded-xl border border-white/10 bg-[#121824] transition hover:-translate-y-1 hover:border-cyan-300/30">
-          <img src="assets/images/Hyper-PETG-пластик-Creality-1кг-1-15-купити-україна-харків-київ-дніпро-одеса-чернігів.webp" alt="Котушка синього PETG-пластику Creality" loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover transition duration-200 group-hover:scale-[1.02]">
-          <div class="p-5"><div class="flex items-center justify-between"><h3 class="text-lg font-semibold text-white">PETG</h3><span class="rounded-md bg-cyan-300/10 px-2 py-1 text-xs font-semibold text-cyan-200">FDM</span></div><p class="mt-2 text-sm text-slate-400">Міцні кріплення.</p><div class="mt-5 flex items-center justify-between border-t border-white/[0.07] pt-4 text-xs"><span class="text-slate-500">Застосування</span><span class="text-slate-300">Міцні кріплення</span></div></div>
+          <picture>
+            <source type="image/avif" srcset="assets/images/optimized/mat-petg-320.avif 320w, assets/images/optimized/mat-petg-640.avif 640w, assets/images/optimized/mat-petg-960.avif 960w" sizes="(min-width: 1280px) 292px, (min-width: 1024px) calc((100vw - 7rem) / 4), (min-width: 640px) calc((100vw - 4rem) / 2), calc(100vw - 2rem)">
+            <img src="assets/images/optimized/mat-petg-640.webp" srcset="assets/images/optimized/mat-petg-320.webp 320w, assets/images/optimized/mat-petg-640.webp 640w, assets/images/optimized/mat-petg-960.webp 960w" sizes="(min-width: 1280px) 292px, (min-width: 1024px) calc((100vw - 7rem) / 4), (min-width: 640px) calc((100vw - 4rem) / 2), calc(100vw - 2rem)" alt="Котушка синього PETG-пластику Creality" width="640" height="480" loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover transition duration-200 group-hover:scale-[1.02]">
+          </picture>
+          <div class="p-5"><div class="flex items-center justify-between"><h3 class="text-lg font-semibold text-white">PETG</h3><span class="rounded-md bg-cyan-300/10 px-2 py-1 text-xs font-semibold text-cyan-200">FDM</span></div><p class="mt-2 text-sm text-slate-400">Міцні кріплення.</p><div class="mt-5 flex items-center justify-between border-t border-white/[0.07] pt-4 text-xs"><span class="text-slate-400">Застосування</span><span class="text-slate-300">Міцні кріплення</span></div></div>
         </article>
         <article class="group overflow-hidden rounded-xl border border-white/10 bg-[#121824] transition hover:-translate-y-1 hover:border-cyan-300/30">
-          <img src="assets/images/ABS-пластик-ESUN-1-кг-light-green-купить-киев-харьков-днепр-одесса-запорожье-львов-1.webp" alt="Котушка зеленого ABS-пластику" loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover transition duration-200 group-hover:scale-[1.02]">
-          <div class="p-5"><div class="flex items-center justify-between"><h3 class="text-lg font-semibold text-white">ABS</h3><span class="rounded-md bg-[#0066FF]/10 px-2 py-1 text-xs font-semibold text-cyan-200">FDM</span></div><p class="mt-2 text-sm text-slate-400">Термостійкі корпуси.</p><div class="mt-5 flex items-center justify-between border-t border-white/[0.07] pt-4 text-xs"><span class="text-slate-500">Застосування</span><span class="text-slate-300">Термостійкі корпуси</span></div></div>
+          <picture>
+            <source type="image/avif" srcset="assets/images/optimized/mat-abs-320.avif 320w, assets/images/optimized/mat-abs-640.avif 640w, assets/images/optimized/mat-abs-960.avif 960w, assets/images/optimized/mat-abs-1280.avif 1280w" sizes="(min-width: 1280px) 292px, (min-width: 1024px) calc((100vw - 7rem) / 4), (min-width: 640px) calc((100vw - 4rem) / 2), calc(100vw - 2rem)">
+            <img src="assets/images/optimized/mat-abs-640.webp" srcset="assets/images/optimized/mat-abs-320.webp 320w, assets/images/optimized/mat-abs-640.webp 640w, assets/images/optimized/mat-abs-960.webp 960w, assets/images/optimized/mat-abs-1280.webp 1280w" sizes="(min-width: 1280px) 292px, (min-width: 1024px) calc((100vw - 7rem) / 4), (min-width: 640px) calc((100vw - 4rem) / 2), calc(100vw - 2rem)" alt="Котушка зеленого ABS-пластику" width="640" height="480" loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover transition duration-200 group-hover:scale-[1.02]">
+          </picture>
+          <div class="p-5"><div class="flex items-center justify-between"><h3 class="text-lg font-semibold text-white">ABS</h3><span class="rounded-md bg-[#0066FF]/10 px-2 py-1 text-xs font-semibold text-cyan-200">FDM</span></div><p class="mt-2 text-sm text-slate-400">Термостійкі корпуси.</p><div class="mt-5 flex items-center justify-between border-t border-white/[0.07] pt-4 text-xs"><span class="text-slate-400">Застосування</span><span class="text-slate-300">Термостійкі корпуси</span></div></div>
         </article>
         <article class="group overflow-hidden rounded-xl border border-white/10 bg-[#121824] transition hover:-translate-y-1 hover:border-cyan-300/30">
-          <img src="assets/images/3d-druk-z-hnuchkoho-formlabs-elastic-50a-700x400w.jpg" alt="Прозора деталь, надрукована з фотополімерного матеріалу" loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover transition duration-200 group-hover:scale-[1.02]">
-          <div class="p-5"><div class="flex items-center justify-between"><h3 class="text-lg font-semibold text-white">Resin</h3><span class="rounded-md bg-cyan-300/10 px-2 py-1 text-xs font-semibold text-cyan-200">SLA</span></div><p class="mt-2 text-sm text-slate-400">Високоточний друк фотополімерною смолою для деталей із високою деталізацією та ювелірних мікро-моделей.</p><div class="mt-5 flex items-center justify-between border-t border-white/[0.07] pt-4 text-xs"><span class="text-slate-500">Застосування</span><span class="text-slate-300">Мікро-моделі</span></div></div>
+          <picture>
+            <source type="image/avif" srcset="assets/images/optimized/mat-resin-320.avif 320w, assets/images/optimized/mat-resin-480.avif 480w, assets/images/optimized/mat-resin-528.avif 528w" sizes="(min-width: 1280px) 292px, (min-width: 1024px) calc((100vw - 7rem) / 4), (min-width: 640px) calc((100vw - 4rem) / 2), calc(100vw - 2rem)">
+            <img src="assets/images/optimized/mat-resin-480.webp" srcset="assets/images/optimized/mat-resin-320.webp 320w, assets/images/optimized/mat-resin-480.webp 480w, assets/images/optimized/mat-resin-528.webp 528w" sizes="(min-width: 1280px) 292px, (min-width: 1024px) calc((100vw - 7rem) / 4), (min-width: 640px) calc((100vw - 4rem) / 2), calc(100vw - 2rem)" alt="Прозора деталь, надрукована з фотополімерного матеріалу" width="480" height="360" loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover transition duration-200 group-hover:scale-[1.02]">
+          </picture>
+          <div class="p-5"><div class="flex items-center justify-between"><h3 class="text-lg font-semibold text-white">Resin</h3><span class="rounded-md bg-cyan-300/10 px-2 py-1 text-xs font-semibold text-cyan-200">SLA</span></div><p class="mt-2 text-sm text-slate-400">Високоточний друк фотополімерною смолою для деталей із високою деталізацією та ювелірних мікро-моделей.</p><div class="mt-5 flex items-center justify-between border-t border-white/[0.07] pt-4 text-xs"><span class="text-slate-400">Застосування</span><span class="text-slate-300">Мікро-моделі</span></div></div>
         </article>
       </div>
     </section>
@@ -341,26 +358,53 @@
     </section>
 
     <section id="portfolio" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20" aria-labelledby="portfolio-title">
-      <div class="mb-9 flex items-end justify-between gap-4"><div><p class="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300">Послуги</p><h2 id="portfolio-title" class="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">Послуги Modulon</h2></div><span class="hidden items-center gap-2 text-xs text-slate-500 sm:inline-flex"><i data-lucide="badge-check" class="h-4 w-4 text-cyan-300" aria-hidden="true"></i>FDM · SLA · 3D-моделювання</span></div>
+      <div class="mb-9 flex items-end justify-between gap-4"><div><p class="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300">Послуги</p><h2 id="portfolio-title" class="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">Послуги Modulon</h2></div><span class="hidden items-center gap-2 text-xs text-slate-400 sm:inline-flex"><i data-lucide="badge-check" class="h-4 w-4 text-cyan-300" aria-hidden="true"></i>FDM · SLA · 3D-моделювання</span></div>
       <div class="grid gap-5 md:grid-cols-3">
-        <article class="group overflow-hidden rounded-xl border border-white/10 bg-[#121824] transition duration-200 hover:-translate-y-1 hover:border-cyan-300/30"><img src="assets/images/інженерний%20корпус.jpg" alt="Деталь для FDM 3D-друку" class="aspect-[4/3] w-full object-cover transition duration-200 group-hover:scale-[1.02]"><div class="p-5"><p class="text-xs font-medium uppercase tracking-wider text-cyan-300">FDM 3D-друк</p><h3 class="mt-2 font-semibold text-white">Друк міцних функціональних деталей</h3><p class="mt-2 text-sm leading-6 text-slate-400">PLA — декор та макети, PETG — міцні кріплення, ABS — термостійкі корпуси.</p></div></article>
-        <article class="group overflow-hidden rounded-xl border border-white/10 bg-[#121824] transition duration-200 hover:-translate-y-1 hover:border-cyan-300/30"><img src="assets/images/lucid-origin_%D0%A5%D0%BE%D0%B1%D1%96-%D1%84%D1%96%D0%B3%D1%83%D1%80%D0%BA%D0%B0_%D0%B7_%D0%BB%D0%B8%D1%82%D0%BE%D1%97_%D1%81%D0%BC%D0%BE%D0%BB%D0%B8_%D0%B4%D0%B5%D1%82%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE_%D0%B2%D0%B8%D0%BB%D1%96%D0%BF%D0%BB%D0%B5-0.jpg" alt="Модель для друку фотополімерною смолою" class="aspect-[4/3] w-full object-cover transition duration-200 group-hover:scale-[1.02]"><div class="p-5"><p class="text-xs font-medium uppercase tracking-wider text-cyan-300">SLA 3D-друк (Resin)</p><h3 class="mt-2 font-semibold text-white">Високоточний друк фотополімерною смолою</h3><p class="mt-2 text-sm leading-6 text-slate-400">Для деталей із високою деталізацією та ювелірних мікро-моделей.</p></div></article>
-        <article class="group overflow-hidden rounded-xl border border-white/10 bg-[#121824] transition duration-200 hover:-translate-y-1 hover:border-cyan-300/30"><img src="assets/images/gpt-image-2_%D0%9A%D1%80%D1%96%D0%BF%D0%BB%D0%B5%D0%BD%D0%BD%D1%8F_%D0%B7_%D0%BC%D1%96%D1%86%D0%BD%D0%BE%D0%B3%D0%BE_ABS-%D0%BF%D0%BB%D0%B0%D1%81%D1%82%D0%B8%D0%BA%D1%83_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D1%96%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C-0.jpg" alt="Деталь для швидкого прототипування" class="aspect-[4/3] w-full object-cover transition duration-200 group-hover:scale-[1.02]"><div class="p-5"><p class="text-xs font-medium uppercase tracking-wider text-cyan-300">Прототипування</p><h3 class="mt-2 font-semibold text-white">Швидке прототипування та малосерійне виробництво</h3><p class="mt-2 text-sm leading-6 text-slate-400">Виготовлення дослідних зразків і серійних партій із автоматичним застосуванням оптових знижок.</p></div></article>
+        <article class="group overflow-hidden rounded-xl border border-white/10 bg-[#121824] transition duration-200 hover:-translate-y-1 hover:border-cyan-300/30">
+          <picture>
+            <source type="image/avif" srcset="assets/images/optimized/service-case-320.avif 320w, assets/images/optimized/service-case-640.avif 640w, assets/images/optimized/service-case-960.avif 960w" sizes="(min-width: 1280px) 392px, (min-width: 1024px) calc((100vw - 6.5rem) / 3), (min-width: 768px) calc((100vw - 5.5rem) / 3), (min-width: 640px) calc(100vw - 3rem), calc(100vw - 2rem)">
+            <img src="assets/images/optimized/service-case-640.webp" srcset="assets/images/optimized/service-case-320.webp 320w, assets/images/optimized/service-case-640.webp 640w, assets/images/optimized/service-case-960.webp 960w" sizes="(min-width: 1280px) 392px, (min-width: 1024px) calc((100vw - 6.5rem) / 3), (min-width: 768px) calc((100vw - 5.5rem) / 3), (min-width: 640px) calc(100vw - 3rem), calc(100vw - 2rem)" alt="Деталь для FDM 3D-друку" width="640" height="480" loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover transition duration-200 group-hover:scale-[1.02]">
+          </picture>
+          <div class="p-5"><p class="text-xs font-medium uppercase tracking-wider text-cyan-300">FDM 3D-друк</p><h3 class="mt-2 font-semibold text-white">Друк міцних функціональних деталей</h3><p class="mt-2 text-sm leading-6 text-slate-400">PLA — декор та макети, PETG — міцні кріплення, ABS — термостійкі корпуси.</p></div>
+        </article>
+        <article class="group overflow-hidden rounded-xl border border-white/10 bg-[#121824] transition duration-200 hover:-translate-y-1 hover:border-cyan-300/30">
+          <picture>
+            <source type="image/avif" srcset="assets/images/optimized/service-resin-320.avif 320w, assets/images/optimized/service-resin-640.avif 640w, assets/images/optimized/service-resin-960.avif 960w" sizes="(min-width: 1280px) 392px, (min-width: 1024px) calc((100vw - 6.5rem) / 3), (min-width: 768px) calc((100vw - 5.5rem) / 3), (min-width: 640px) calc(100vw - 3rem), calc(100vw - 2rem)">
+            <img src="assets/images/optimized/service-resin-640.webp" srcset="assets/images/optimized/service-resin-320.webp 320w, assets/images/optimized/service-resin-640.webp 640w, assets/images/optimized/service-resin-960.webp 960w" sizes="(min-width: 1280px) 392px, (min-width: 1024px) calc((100vw - 6.5rem) / 3), (min-width: 768px) calc((100vw - 5.5rem) / 3), (min-width: 640px) calc(100vw - 3rem), calc(100vw - 2rem)" alt="Модель для друку фотополімерною смолою" width="640" height="480" loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover transition duration-200 group-hover:scale-[1.02]">
+          </picture>
+          <div class="p-5"><p class="text-xs font-medium uppercase tracking-wider text-cyan-300">SLA 3D-друк (Resin)</p><h3 class="mt-2 font-semibold text-white">Високоточний друк фотополімерною смолою</h3><p class="mt-2 text-sm leading-6 text-slate-400">Для деталей із високою деталізацією та ювелірних мікро-моделей.</p></div>
+        </article>
+        <article class="group overflow-hidden rounded-xl border border-white/10 bg-[#121824] transition duration-200 hover:-translate-y-1 hover:border-cyan-300/30">
+          <picture>
+            <source type="image/avif" srcset="assets/images/optimized/service-prototype-320.avif 320w, assets/images/optimized/service-prototype-640.avif 640w, assets/images/optimized/service-prototype-960.avif 960w" sizes="(min-width: 1280px) 392px, (min-width: 1024px) calc((100vw - 6.5rem) / 3), (min-width: 768px) calc((100vw - 5.5rem) / 3), (min-width: 640px) calc(100vw - 3rem), calc(100vw - 2rem)">
+            <img src="assets/images/optimized/service-prototype-640.webp" srcset="assets/images/optimized/service-prototype-320.webp 320w, assets/images/optimized/service-prototype-640.webp 640w, assets/images/optimized/service-prototype-960.webp 960w" sizes="(min-width: 1280px) 392px, (min-width: 1024px) calc((100vw - 6.5rem) / 3), (min-width: 768px) calc((100vw - 5.5rem) / 3), (min-width: 640px) calc(100vw - 3rem), calc(100vw - 2rem)" alt="Деталь для швидкого прототипування" width="640" height="480" loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover transition duration-200 group-hover:scale-[1.02]">
+          </picture>
+          <div class="p-5"><p class="text-xs font-medium uppercase tracking-wider text-cyan-300">Прототипування</p><h3 class="mt-2 font-semibold text-white">Швидке прототипування та малосерійне виробництво</h3><p class="mt-2 text-sm leading-6 text-slate-400">Виготовлення дослідних зразків і серійних партій із автоматичним застосуванням оптових знижок.</p></div>
+        </article>
       </div>
       <div class="mt-9">
         <p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300">Галерея робіт</p>
         <h3 class="mb-6 text-xl font-semibold text-white sm:text-2xl">Виконані роботи</h3>
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <a href="assets/images/1 робота.jpg" data-fancybox="modulon-gallery" data-caption="FDM 3D-друк · Матеріал: PETG · Інженерний корпус з високою ударостійкістю та точністю розмірів ±0.2 мм" class="group relative overflow-hidden rounded-xl border border-white/10 bg-[#121824] transition duration-200 hover:-translate-y-1 hover:border-cyan-300/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300" aria-label="Дивитися: інженерний корпус, FDM друк з PETG">
-            <img src="assets/images/1 робота.jpg" alt="Інженерний корпус, надрукований з PETG" loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover transition duration-300 group-hover:scale-[1.04]">
+            <picture>
+              <source type="image/avif" srcset="assets/images/optimized/portfolio-case-320.avif 320w, assets/images/optimized/portfolio-case-640.avif 640w, assets/images/optimized/portfolio-case-768.avif 768w" sizes="(min-width: 1280px) 395px, (min-width: 1024px) calc((100vw - 6rem) / 3), (min-width: 640px) calc((100vw - 4rem) / 2), calc(100vw - 2rem)">
+              <img src="assets/images/optimized/portfolio-case-640.webp" srcset="assets/images/optimized/portfolio-case-320.webp 320w, assets/images/optimized/portfolio-case-640.webp 640w, assets/images/optimized/portfolio-case-768.webp 768w" sizes="(min-width: 1280px) 395px, (min-width: 1024px) calc((100vw - 6rem) / 3), (min-width: 640px) calc((100vw - 4rem) / 2), calc(100vw - 2rem)" alt="Інженерний корпус, надрукований з PETG" width="640" height="480" loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover transition duration-300 group-hover:scale-[1.04]">
+            </picture>
             <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0B0F17]/95 via-[#0B0F17]/60 to-transparent p-4 text-left text-xs text-slate-200">FDM · PETG · Корпус</span>
           </a>
           <a href="assets/images/2 робота.jpg" data-fancybox="modulon-gallery" data-caption="SLA 3D-друк · Матеріал: Resin (фотополімерна смола) · Колекційна фігурка з мікродеталями та гладкою поверхнею" class="group relative overflow-hidden rounded-xl border border-white/10 bg-[#121824] transition duration-200 hover:-translate-y-1 hover:border-cyan-300/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300" aria-label="Дивитися: фігурка з фотополімерної смоли, SLA друк">
-            <img src="assets/images/2 робота.jpg" alt="Фігурка, надрукована з фотополімерної смоли" loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover transition duration-300 group-hover:scale-[1.04]">
+            <picture>
+              <source type="image/avif" srcset="assets/images/optimized/portfolio-figure-320.avif 320w, assets/images/optimized/portfolio-figure-640.avif 640w, assets/images/optimized/portfolio-figure-768.avif 768w" sizes="(min-width: 1280px) 395px, (min-width: 1024px) calc((100vw - 6rem) / 3), (min-width: 640px) calc((100vw - 4rem) / 2), calc(100vw - 2rem)">
+              <img src="assets/images/optimized/portfolio-figure-640.webp" srcset="assets/images/optimized/portfolio-figure-320.webp 320w, assets/images/optimized/portfolio-figure-640.webp 640w, assets/images/optimized/portfolio-figure-768.webp 768w" sizes="(min-width: 1280px) 395px, (min-width: 1024px) calc((100vw - 6rem) / 3), (min-width: 640px) calc((100vw - 4rem) / 2), calc(100vw - 2rem)" alt="Фігурка, надрукована з фотополімерної смоли" width="640" height="480" loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover transition duration-300 group-hover:scale-[1.04]">
+            </picture>
             <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0B0F17]/95 via-[#0B0F17]/60 to-transparent p-4 text-left text-xs text-slate-200">SLA · Resin · Фігурка</span>
           </a>
           <a href="assets/images/3 робота.jpg" data-fancybox="modulon-gallery" data-caption="FDM 3D-друк · Матеріал: ABS · Функціональне кріплення, термостійкість до 90°C, постобробка шліфуванням" class="group relative overflow-hidden rounded-xl border border-white/10 bg-[#121824] transition duration-200 hover:-translate-y-1 hover:border-cyan-300/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300" aria-label="Дивитися: кріплення з ABS-пластику, FDM друк">
-            <img src="assets/images/3 робота.jpg" alt="Функціональне кріплення, надруковане з ABS-пластику" loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover transition duration-300 group-hover:scale-[1.04]">
+            <picture>
+              <source type="image/avif" srcset="assets/images/optimized/portfolio-bracket-320.avif 320w, assets/images/optimized/portfolio-bracket-480.avif 480w" sizes="(min-width: 1280px) 395px, (min-width: 1024px) calc((100vw - 6rem) / 3), (min-width: 640px) calc((100vw - 4rem) / 2), calc(100vw - 2rem)">
+              <img src="assets/images/optimized/portfolio-bracket-480.webp" srcset="assets/images/optimized/portfolio-bracket-320.webp 320w, assets/images/optimized/portfolio-bracket-480.webp 480w" sizes="(min-width: 1280px) 395px, (min-width: 1024px) calc((100vw - 6rem) / 3), (min-width: 640px) calc((100vw - 4rem) / 2), calc(100vw - 2rem)" alt="Функціональне кріплення, надруковане з ABS-пластику" width="480" height="360" loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover transition duration-300 group-hover:scale-[1.04]">
+            </picture>
             <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0B0F17]/95 via-[#0B0F17]/60 to-transparent p-4 text-left text-xs text-slate-200">FDM · ABS · Кріплення</span>
           </a>
         </div>
@@ -368,7 +412,7 @@
       <p class="mt-9 text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300">Відгуки</p>
       <h3 class="mb-8 mt-3 text-xl font-semibold text-white sm:text-2xl">Відгуки клієнтів</h3>
 
-      <div class="testimonials-swiper swiper relative !py-2" role="region" aria-roledescription="карусель" aria-label="Відгуки клієнтів Modulon">
+      <div id="testimonials-swiper" class="testimonials-swiper swiper relative !py-2" role="region" aria-roledescription="карусель" aria-label="Відгуки клієнтів Modulon">
 
         <div class="swiper-wrapper">
 
@@ -386,7 +430,7 @@
 
               <figcaption class="mt-auto flex items-center gap-3 pt-5">
 
-                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=96&h=96&q=80" alt="Портрет клієнта Олексій" loading="lazy" decoding="async" class="h-10 w-10 shrink-0 rounded-full border border-white/10 object-cover">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=96&h=96&q=80" alt="" width="96" height="96" loading="lazy" decoding="async" class="h-10 w-10 shrink-0 rounded-full border border-white/10 object-cover">
 
                 <div><p class="text-sm font-semibold text-white">Олексій</p><p class="text-xs text-slate-400">Інженер-розробник</p></div>
 
@@ -409,7 +453,7 @@
 
               <figcaption class="mt-auto flex items-center gap-3 pt-5">
 
-                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=96&h=96&q=80" alt="Портрет клієнта Максим" loading="lazy" decoding="async" class="h-10 w-10 shrink-0 rounded-full border border-white/10 object-cover">
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=96&h=96&q=80" alt="" width="96" height="96" loading="lazy" decoding="async" class="h-10 w-10 shrink-0 rounded-full border border-white/10 object-cover">
 
                 <div><p class="text-sm font-semibold text-white">Максим</p><p class="text-xs text-slate-400">Колекціонер</p></div>
 
@@ -432,7 +476,7 @@
 
               <figcaption class="mt-auto flex items-center gap-3 pt-5">
 
-                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=96&h=96&q=80" alt="Портрет клієнта Ірина" loading="lazy" decoding="async" class="h-10 w-10 shrink-0 rounded-full border border-white/10 object-cover">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=96&h=96&q=80" alt="" width="96" height="96" loading="lazy" decoding="async" class="h-10 w-10 shrink-0 rounded-full border border-white/10 object-cover">
 
                 <div><p class="text-sm font-semibold text-white">Ірина</p><p class="text-xs text-slate-400">Волонтерський фонд</p></div>
 
@@ -455,7 +499,7 @@
 
               <figcaption class="mt-auto flex items-center gap-3 pt-5">
 
-                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=96&h=96&q=80" alt="Портрет клієнта Дмитро" loading="lazy" decoding="async" class="h-10 w-10 shrink-0 rounded-full border border-white/10 object-cover">
+                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=96&h=96&q=80" alt="" width="96" height="96" loading="lazy" decoding="async" class="h-10 w-10 shrink-0 rounded-full border border-white/10 object-cover">
 
                 <div><p class="text-sm font-semibold text-white">Дмитро</p><p class="text-xs text-slate-400">Засновник стартапу</p></div>
 
@@ -478,7 +522,7 @@
 
               <figcaption class="mt-auto flex items-center gap-3 pt-5">
 
-                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=96&h=96&q=80" alt="Портрет клієнта Софія" loading="lazy" decoding="async" class="h-10 w-10 shrink-0 rounded-full border border-white/10 object-cover">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=96&h=96&q=80" alt="" width="96" height="96" loading="lazy" decoding="async" class="h-10 w-10 shrink-0 rounded-full border border-white/10 object-cover">
 
                 <div><p class="text-sm font-semibold text-white">Софія</p><p class="text-xs text-slate-400">Event-дизайнер</p></div>
 
@@ -501,7 +545,7 @@
 
               <figcaption class="mt-auto flex items-center gap-3 pt-5">
 
-                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=96&h=96&q=80" alt="Портрет клієнта Анна" loading="lazy" decoding="async" class="h-10 w-10 shrink-0 rounded-full border border-white/10 object-cover">
+                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=96&h=96&q=80" alt="" width="96" height="96" loading="lazy" decoding="async" class="h-10 w-10 shrink-0 rounded-full border border-white/10 object-cover">
 
                 <div><p class="text-sm font-semibold text-white">Анна</p><p class="text-xs text-slate-400">3D-художниця</p></div>
 
@@ -513,7 +557,9 @@
 
         </div>
 
-        <div class="swiper-pagination !static !mt-8"></div>
+        <div class="mt-6 flex flex-col items-center gap-3">
+          <div class="swiper-pagination !static"></div>
+        </div>
 
         <button type="button" class="testimonials-prev absolute left-0 top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-white/10 bg-[#121824]/90 text-slate-200 shadow-lg shadow-black/30 transition duration-200 hover:border-cyan-300/50 hover:text-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 md:grid" aria-label="Попередній відгук">
 
@@ -530,14 +576,27 @@
       </div>
       <figure class="service-video">
         <div class="embed-frame embed-frame--video">
-          <iframe
-            src="https://www.youtube.com/embed/JpPfailA0ok?si=mgeNjQwGj8KAOD3V"
-            title="YouTube відео про послуги Modulon"
-            loading="lazy"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen
-          ></iframe>
+          <button
+            type="button"
+            class="group absolute inset-0 grid h-full w-full place-items-center overflow-hidden bg-[#0B0F17] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-[#00E5FF]"
+            data-youtube-id="JpPfailA0ok"
+            aria-label="Відтворити відео про послуги Modulon"
+          >
+            <img
+              src="https://img.youtube.com/vi/JpPfailA0ok/maxresdefault.jpg"
+              alt=""
+              width="1280"
+              height="720"
+              loading="lazy"
+              decoding="async"
+              class="absolute inset-0 h-full w-full object-cover opacity-80 transition-opacity group-hover:opacity-60"
+            >
+            <span class="relative grid h-16 w-20 place-items-center rounded-2xl bg-[#FF0033] text-white shadow-xl transition-transform group-hover:scale-105" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="h-8 w-8 fill-current" focusable="false">
+                <path d="M8 5v14l11-7z"></path>
+              </svg>
+            </span>
+          </button>
         </div>
       </figure>
     </section>
@@ -561,15 +620,15 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
               <div>
                 <label for="user_name" class="mb-2 block text-sm font-medium text-[#94A3B8]">Ім’я</label>
-                <input type="text" name="user_name" id="user_name" required aria-required="true" aria-describedby="user_name-error" autocomplete="name"
-                  class="h-12 w-full rounded-lg border border-white/10 bg-[#0B0F17] px-4 py-3 text-base text-[#F8FAFC] transition-all duration-200 placeholder:text-[#94A3B8] hover:border-white/20 focus:outline-none focus:border-[#00E5FF] focus:ring-2 focus:ring-[#00E5FF]/20">
+                <input type="text" name="user_name" id="user_name" required aria-describedby="user_name-error" autocomplete="name"
+                  class="h-12 w-full rounded-lg border border-[#58677B] bg-[#0B0F17] px-4 py-3 text-base text-[#F8FAFC] transition-all duration-200 placeholder:text-[#94A3B8] hover:border-[#718096] focus:outline-none focus:border-[#00E5FF] focus:ring-2 focus:ring-[#00E5FF]/20">
                 <span id="user_name-error" class="mt-1 hidden text-xs text-rose-400" role="alert">Введіть ім’я.</span>
               </div>
 
               <div>
                 <label for="user_email" class="mb-2 block text-sm font-medium text-[#94A3B8]">Електронна пошта</label>
-                <input type="email" name="user_email" id="user_email" required aria-required="true" aria-describedby="user_email-error" autocomplete="email"
-                  class="h-12 w-full rounded-lg border border-white/10 bg-[#0B0F17] px-4 py-3 text-base text-[#F8FAFC] transition-all duration-200 placeholder:text-[#94A3B8] hover:border-white/20 focus:outline-none focus:border-[#00E5FF] focus:ring-2 focus:ring-[#00E5FF]/20">
+                <input type="email" name="user_email" id="user_email" required aria-describedby="user_email-error" autocomplete="email"
+                  class="h-12 w-full rounded-lg border border-[#58677B] bg-[#0B0F17] px-4 py-3 text-base text-[#F8FAFC] transition-all duration-200 placeholder:text-[#94A3B8] hover:border-[#718096] focus:outline-none focus:border-[#00E5FF] focus:ring-2 focus:ring-[#00E5FF]/20">
                 <span id="user_email-error" class="mt-1 hidden text-xs text-rose-400" role="alert">Введіть коректну адресу електронної пошти.</span>
               </div>
 
@@ -577,15 +636,15 @@
                 <label for="user_phone" class="mb-2 block text-sm font-medium text-[#94A3B8]">Телефон</label>
                 <input type="tel" name="user_phone" id="user_phone" placeholder="+380 (99) 250-00-65"
                   inputmode="tel" maxlength="20"
-                  required aria-required="true" aria-describedby="user_phone-error" autocomplete="tel"
-                  class="h-12 w-full rounded-lg border border-white/10 bg-[#0B0F17] px-4 py-3 text-base text-[#F8FAFC] transition-all duration-200 placeholder:text-[#94A3B8] hover:border-white/20 focus:outline-none focus:border-[#00E5FF] focus:ring-2 focus:ring-[#00E5FF]/20">
+                  required aria-describedby="user_phone-error" autocomplete="tel"
+                  class="h-12 w-full rounded-lg border border-[#58677B] bg-[#0B0F17] px-4 py-3 text-base text-[#F8FAFC] transition-all duration-200 placeholder:text-[#94A3B8] hover:border-[#718096] focus:outline-none focus:border-[#00E5FF] focus:ring-2 focus:ring-[#00E5FF]/20">
                 <span id="user_phone-error" class="mt-1 hidden text-xs text-rose-400" role="alert">Введіть номер телефону.</span>
               </div>
 
               <div>
                 <label for="user_service" class="mb-2 block text-sm font-medium text-[#94A3B8]">Тема / Послуга</label>
-                <select name="user_service" id="user_service" required aria-required="true" aria-describedby="user_service-error"
-                  class="h-12 w-full rounded-lg border border-white/10 bg-[#0B0F17] px-4 py-3 text-base text-[#F8FAFC] transition-all duration-200 hover:border-white/20 focus:outline-none focus:border-[#00E5FF] focus:ring-2 focus:ring-[#00E5FF]/20">
+                <select name="user_service" id="user_service" required aria-describedby="user_service-error"
+                  class="h-12 w-full rounded-lg border border-[#58677B] bg-[#0B0F17] px-4 py-3 text-base text-[#F8FAFC] transition-all duration-200 hover:border-[#718096] focus:outline-none focus:border-[#00E5FF] focus:ring-2 focus:ring-[#00E5FF]/20">
                   <option value="" disabled selected>Оберіть послугу</option>
                   <option value="fdm">FDM 3D-друк</option>
                   <option value="sla">SLA 3D-друк</option>
@@ -597,15 +656,15 @@
 
               <div class="col-span-full">
                 <label for="user_message" class="mb-2 block text-sm font-medium text-[#94A3B8]">Повідомлення</label>
-                <textarea name="user_message" id="user_message" rows="5" required aria-required="true" aria-describedby="user_message-error"
-                  class="w-full resize-y rounded-lg border border-white/10 bg-[#0B0F17] px-4 py-3 text-base text-[#F8FAFC] transition-all duration-200 placeholder:text-[#94A3B8] hover:border-white/20 focus:outline-none focus:border-[#00E5FF] focus:ring-2 focus:ring-[#00E5FF]/20"></textarea>
+                <textarea name="user_message" id="user_message" rows="5" required aria-describedby="user_message-error"
+                  class="w-full resize-y rounded-lg border border-[#58677B] bg-[#0B0F17] px-4 py-3 text-base text-[#F8FAFC] transition-all duration-200 placeholder:text-[#94A3B8] hover:border-[#718096] focus:outline-none focus:border-[#00E5FF] focus:ring-2 focus:ring-[#00E5FF]/20"></textarea>
                 <span id="user_message-error" class="mt-1 hidden text-xs text-rose-400" role="alert">Опишіть технічне завдання, матеріал або тираж.</span>
               </div>
 
               <div class="col-span-full">
                 <div class="flex items-start gap-3">
-                  <input type="checkbox" name="privacy_consent" id="privacy_consent" required aria-required="true" aria-describedby="privacy_consent-error"
-                    class="mt-0.5 h-5 w-5 shrink-0 rounded border-white/10 accent-[#00E5FF] transition-all duration-200 hover:border-white/20 focus:outline-none focus:ring-2 focus:ring-[#00E5FF]/20">
+                  <input type="checkbox" name="privacy_consent" id="privacy_consent" required aria-describedby="privacy_consent-error"
+                    class="mt-0.5 h-5 w-5 shrink-0 rounded border-[#58677B] accent-[#00E5FF] transition-all duration-200 hover:border-[#718096] focus:outline-none focus:ring-2 focus:ring-[#00E5FF]/20">
                   <label for="privacy_consent" class="text-sm leading-5 text-[#94A3B8]">Погоджуюся з політикою конфіденційності та захистом IP-прав (GDPR).</label>
                 </div>
                 <span id="privacy_consent-error" class="mt-1 hidden text-xs text-rose-400" role="alert">Для надсилання запиту необхідно підтвердити згоду.</span>
@@ -613,7 +672,7 @@
 
               <div class="col-span-full flex justify-end">
                 <button type="submit"
-                  class="h-12 w-full md:w-auto rounded-lg bg-gradient-to-r from-[#0066FF] to-[#00E5FF] px-8 font-medium text-[#F8FAFC] shadow-lg shadow-blue-950/30 transition-all duration-200 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-[#00E5FF] active:scale-[0.98]">
+                  class="h-12 w-full md:w-auto rounded-lg bg-gradient-to-r from-[#0052CC] to-[#0046B8] px-8 font-medium text-[#F8FAFC] shadow-lg shadow-blue-950/30 transition-all duration-200 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-[#00E5FF] active:scale-[0.98]">
                   Надіслати запит
                 </button>
               </div>
@@ -628,16 +687,24 @@
     <section id="faq" class="mx-auto max-w-3xl px-4 pb-16 sm:px-6 lg:pb-20" aria-labelledby="faq-title">
       <div class="mb-7 text-center"><p class="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300">FAQ</p><h2 id="faq-title" class="mt-3 text-3xl font-bold tracking-tight text-white">Коротко про важливе</h2></div>
       <div class="divide-y divide-white/10 rounded-xl border border-white/10 bg-[#121824] px-5">
-        <details class="group py-4 transition hover:text-cyan-200"><summary class="flex cursor-pointer list-none items-center justify-between gap-4 rounded-lg text-sm font-medium text-slate-200 transition hover:text-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 [&::-webkit-details-marker]:hidden">Як обробляється 3D-модель?<i data-lucide="chevron-down" class="h-4 w-4 shrink-0 text-slate-500 transition group-open:rotate-180" aria-hidden="true"></i></summary><p class="mt-3 pr-7 text-sm leading-6 text-slate-400">Аналіз та обробка геометрії виконуються в браузері без збереження файлів на сторонніх серверах.</p></details>
-        <details class="group py-4 transition hover:text-cyan-200"><summary class="flex cursor-pointer list-none items-center justify-between gap-4 rounded-lg text-sm font-medium text-slate-200 transition hover:text-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 [&::-webkit-details-marker]:hidden">Які формати файлів підтримуються?<i data-lucide="chevron-down" class="h-4 w-4 shrink-0 text-slate-500 transition group-open:rotate-180" aria-hidden="true"></i></summary><p class="mt-3 pr-7 text-sm leading-6 text-slate-400">STL, OBJ, 3MF.</p></details>
-        <details class="group py-4 transition hover:text-cyan-200"><summary class="flex cursor-pointer list-none items-center justify-between gap-4 rounded-lg text-sm font-medium text-slate-200 transition hover:text-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 [&::-webkit-details-marker]:hidden">Що враховує розрахунок вартості?<i data-lucide="chevron-down" class="h-4 w-4 shrink-0 text-slate-500 transition group-open:rotate-180" aria-hidden="true"></i></summary><p class="mt-3 pr-7 text-sm leading-6 text-slate-400">Об’єм, точну вагу в грамах, габарити та обраний матеріал.</p></details>
+        <details class="group py-4 transition hover:text-cyan-200"><summary class="flex cursor-pointer list-none items-center justify-between gap-4 rounded-lg text-sm font-medium text-slate-200 transition hover:text-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 [&::-webkit-details-marker]:hidden">Як обробляється 3D-модель?<i data-lucide="chevron-down" class="h-4 w-4 shrink-0 text-slate-400 transition group-open:rotate-180" aria-hidden="true"></i></summary><p class="mt-3 pr-7 text-sm leading-6 text-slate-400">Аналіз та обробка геометрії виконуються в браузері без збереження файлів на сторонніх серверах.</p></details>
+        <details class="group py-4 transition hover:text-cyan-200"><summary class="flex cursor-pointer list-none items-center justify-between gap-4 rounded-lg text-sm font-medium text-slate-200 transition hover:text-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 [&::-webkit-details-marker]:hidden">Які формати файлів підтримуються?<i data-lucide="chevron-down" class="h-4 w-4 shrink-0 text-slate-400 transition group-open:rotate-180" aria-hidden="true"></i></summary><p class="mt-3 pr-7 text-sm leading-6 text-slate-400">STL, OBJ, 3MF.</p></details>
+        <details class="group py-4 transition hover:text-cyan-200"><summary class="flex cursor-pointer list-none items-center justify-between gap-4 rounded-lg text-sm font-medium text-slate-200 transition hover:text-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 [&::-webkit-details-marker]:hidden">Що враховує розрахунок вартості?<i data-lucide="chevron-down" class="h-4 w-4 shrink-0 text-slate-400 transition group-open:rotate-180" aria-hidden="true"></i></summary><p class="mt-3 pr-7 text-sm leading-6 text-slate-400">Об’єм, точну вагу в грамах, габарити та обраний матеріал.</p></details>
       </div>
     </section>
   </main>
 
   <footer class="border-t border-white/10 bg-[#0B0F17]">
     <div class="mx-auto grid max-w-7xl gap-10 px-4 py-10 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_1fr] lg:px-8">
-      <section aria-labelledby="footer-about"><a href="#" class="inline-flex items-center rounded-lg transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0F17]"><img src="assets/icons/logo-Final.png" alt="Modulon" class="h-12 w-24 object-contain"></a><h2 id="footer-about" class="sr-only">Про Modulon</h2><p class="mt-4 max-w-sm text-sm leading-6 text-slate-400">Modulon — сервіс персоналізованого 3D-друку.</p><div class="mt-5 flex items-center gap-2 text-xs text-slate-500"><i data-lucide="layers" class="h-4 w-4" aria-hidden="true"></i>FDM · SLA · 3D-моделювання</div></section>
+      <section aria-labelledby="footer-about">
+        <a href="/" class="inline-flex min-h-12 items-center rounded-lg transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0F17]">
+          <picture>
+            <source type="image/avif" srcset="assets/images/optimized/logo-footer.avif">
+            <img src="assets/images/optimized/logo-footer.webp" alt="Modulon" width="256" height="99" loading="lazy" decoding="async" class="h-auto w-24 object-contain">
+          </picture>
+        </a>
+        <h2 id="footer-about" class="sr-only">Про Modulon</h2><p class="mt-4 max-w-sm text-sm leading-6 text-slate-400">Modulon — сервіс персоналізованого 3D-друку.</p><div class="mt-5 flex items-center gap-2 text-xs text-slate-400"><i data-lucide="layers" class="h-4 w-4" aria-hidden="true"></i>FDM · SLA · 3D-моделювання</div>
+      </section>
       <nav aria-label="Посилання у футері"><h2 class="text-sm font-semibold text-white">Навігація</h2><ul class="mt-4 space-y-3 text-sm text-slate-400"><li><a class="rounded-lg transition hover:text-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300" href="#calculator">Калькулятор</a></li><li><a class="rounded-lg transition hover:text-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300" href="#materials">Матеріали</a></li><li><a class="rounded-lg transition hover:text-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300" href="#b2b">Заклик до дії</a></li><li><a class="rounded-lg transition hover:text-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300" href="#portfolio">Послуги</a></li></ul></nav>
       <section aria-labelledby="footer-contact">
         <h2 id="footer-contact" class="text-sm font-semibold text-white">Контакти</h2>
@@ -656,12 +723,11 @@
         </figure>
       </section>
     </div>
-    <div class="border-t border-white/[0.07]"><div class="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-4 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8"><small>© 2026 Modulon. Всі авторські права захищено.</small><small>Сервіс персоналізованого 3D-друку</small></div></div>
+    <div class="border-t border-white/[0.07]"><div class="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-4 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8"><small>© 2026 Modulon. Всі авторські права захищено.</small><small>Сервіс персоналізованого 3D-друку</small></div></div>
   </footer>
 
   <dialog
     id="success-dialog"
-    aria-modal="true"
     aria-labelledby="success-dialog-title"
     aria-describedby="success-dialog-description"
     class="fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-md rounded-xl border border-white/10 bg-[#121824] p-6 text-[#F8FAFC] shadow-2xl backdrop:bg-[#0B0F17]/80 md:p-8"
@@ -675,7 +741,7 @@
         type="button"
         id="success-dialog-close"
         autofocus
-        class="h-12 w-full rounded-lg bg-gradient-to-r from-[#0066FF] to-[#00E5FF] px-6 font-medium text-[#F8FAFC] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#121824]"
+        class="h-12 w-full rounded-lg bg-gradient-to-r from-[#0052CC] to-[#0046B8] px-6 font-medium text-[#F8FAFC] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#121824]"
       >
         Закрити
       </button>
@@ -683,7 +749,7 @@
   </dialog>
 
   <script>
-    lucide.createIcons();
+    document.addEventListener("DOMContentLoaded", () => lucide.createIcons(), { once: true });
 
     const fileInput = document.querySelector("#model-file");
     const dropZone = document.querySelector("#drop-zone");
@@ -718,46 +784,20 @@
     }));
     dropZone.addEventListener("drop", (event) => showFile(event.dataTransfer.files[0]));
 
-    const materialNotes = {
-      PLA: "PLA — декор та макети.",
-      PETG: "PETG — міцні кріплення.",
-      ABS: "ABS — термостійкі корпуси.",
-      Resin: "Resin — високоточний друк фотополімерною смолою для деталей із високою деталізацією та ювелірних мікро-моделей."
-    };
-    const materialPrices = {
-      PLA: { material: "150 ₴", machine: "200 ₴", finish: "50 ₴", total: "400 ₴" },
-      PETG: { material: "180 ₴", machine: "220 ₴", finish: "60 ₴", total: "460 ₴" },
-      ABS: { material: "210 ₴", machine: "240 ₴", finish: "70 ₴", total: "520 ₴" },
-      Resin: { material: "320 ₴", machine: "280 ₴", finish: "100 ₴", total: "700 ₴" }
-    };
-    let selectedMaterial = "PLA";
-
-    function updateMaterialDetails() {
-      document.querySelector("#price-material-label").textContent = `(${selectedMaterial})`;
-      document.querySelector("#material-note").textContent = materialNotes[selectedMaterial];
-      const prices = materialPrices[selectedMaterial];
-      document.querySelector("#price-material").textContent = prices.material;
-      document.querySelector("#price-machine").textContent = prices.machine;
-      document.querySelector("#price-finish").textContent = prices.finish;
-      document.querySelector("#price-total").textContent = prices.total;
-    }
-
-    document.querySelectorAll(".material-option").forEach((button) => {
-      button.addEventListener("click", () => {
-        selectedMaterial = button.dataset.material;
-        document.querySelectorAll(".material-option").forEach((option) => {
-          const active = option === button;
-          option.setAttribute("aria-pressed", String(active));
-          option.classList.toggle("border-cyan-300/40", active);
-          option.classList.toggle("bg-cyan-300/[0.07]", active);
-          option.classList.toggle("border-white/10", !active);
-          option.classList.toggle("bg-[#0B0F17]", !active);
-        });
-        updateMaterialDetails();
-      });
-    });
     const leadForm = document.querySelector("#lead-form");
     const phoneInput = document.querySelector("#user_phone");
+    const phoneError = document.querySelector("#user_phone-error");
+    const nameInput = document.querySelector("#user_name");
+    const nameError = document.querySelector("#user_name-error");
+    const emailInput = document.querySelector("#user_email");
+    const emailError = document.querySelector("#user_email-error");
+    const serviceInput = document.querySelector("#user_service");
+    const serviceError = document.querySelector("#user_service-error");
+    const messageInput = document.querySelector("#user_message");
+    const messageError = document.querySelector("#user_message-error");
+    const consentInput = document.querySelector("#privacy_consent");
+    const consentError = document.querySelector("#privacy_consent-error");
+    const formStatus = document.querySelector("#form-status");
     const successDialog = document.querySelector("#success-dialog");
     const closeSuccessDialog = document.querySelector("#success-dialog-close");
 
@@ -832,7 +872,6 @@
     }
 
     function validatePhone(showError = true) {
-      const phoneError = document.querySelector("#user_phone-error");
       const rawValue = phoneInput.value;
       const normalizedValue = rawValue.replace(/[\s\u00a0\u202f]+/g, " ");
       const allowedCharacters = /^[+0-9()\s-]+$/.test(rawValue);
@@ -864,17 +903,10 @@
       return isValid;
     }
 
-    phoneInput.addEventListener("input", () => {
-      if (validatedFields.has(phoneInput)) {
-        validatePhone(true);
-      }
-    });
-
     phoneInput.addEventListener("beforeinput", (event) => {
       if (event.data && /[^0-9+\s()\-]/.test(event.data)) {
         event.preventDefault();
         validatedFields.add(phoneInput);
-        const phoneError = document.querySelector("#user_phone-error");
         phoneError.textContent = "Номер телефону може містити лише цифри, пробіли, дужки, «+» та дефіс.";
         setFieldState(phoneInput, phoneError, false);
       }
@@ -885,7 +917,6 @@
       if (/[^0-9+\s()\-]/.test(pastedText)) {
         event.preventDefault();
         validatedFields.add(phoneInput);
-        const phoneError = document.querySelector("#user_phone-error");
         phoneError.textContent = "Номер телефону містить недопустимі символи. Дозволені лише цифри, пробіли, дужки, «+» та дефіс.";
         setFieldState(phoneInput, phoneError, false);
       }
@@ -893,40 +924,40 @@
 
     leadForm.addEventListener("submit", (event) => {
       event.preventDefault();
-      validatePhone(true);
+      const phoneIsValid = validatePhone(true);
 
       const fields = [
         {
-          field: document.querySelector("#user_name"),
-          error: document.querySelector("#user_name-error"),
-          valid: countCharacters(document.querySelector("#user_name").value.trim()) >= 2,
+          field: nameInput,
+          error: nameError,
+          valid: countCharacters(nameInput.value.trim()) >= 2,
           errorMessage: "Ім’я повинно містити щонайменше 2 символи."
         },
         {
-          field: document.querySelector("#user_email"),
-          error: document.querySelector("#user_email-error"),
-          valid: document.querySelector("#user_email").validity.valid
+          field: emailInput,
+          error: emailError,
+          valid: emailInput.validity.valid
         },
         {
           field: phoneInput,
-          error: document.querySelector("#user_phone-error"),
-          valid: validatePhone(false)
+          error: phoneError,
+          valid: phoneIsValid
         },
         {
-          field: document.querySelector("#user_service"),
-          error: document.querySelector("#user_service-error"),
-          valid: document.querySelector("#user_service").value !== ""
+          field: serviceInput,
+          error: serviceError,
+          valid: serviceInput.value !== ""
         },
         {
-          field: document.querySelector("#user_message"),
-          error: document.querySelector("#user_message-error"),
-          valid: countCharacters(document.querySelector("#user_message").value.trim()) >= 10,
+          field: messageInput,
+          error: messageError,
+          valid: countCharacters(messageInput.value.trim()) >= 10,
           errorMessage: "Повідомлення повинно містити щонайменше 10 символів."
         },
         {
-          field: document.querySelector("#privacy_consent"),
-          error: document.querySelector("#privacy_consent-error"),
-          valid: document.querySelector("#privacy_consent").checked
+          field: consentInput,
+          error: consentError,
+          valid: consentInput.checked
         }
       ];
 
@@ -944,7 +975,7 @@
         return;
       }
 
-      document.querySelector("#form-status").textContent = "";
+      formStatus.textContent = "";
       if (!successDialog.open) {
         successDialog.showModal();
       }
@@ -969,78 +1000,71 @@
       });
     });
   </script>
-  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
-
+  <script defer src="js/widget.js?v=7"></script>
+  <script defer src="js/optional-widgets.js"></script>
   <script>
-    if (typeof Fancybox !== "undefined") {
-      Fancybox.bind('[data-fancybox="modulon-gallery"]', {
-        animated: true,
-        showClass: "fancybox__slide--fade",
-        hideClass: "fancybox__slide--fade",
-        zoom: true,
-        Toolbar: {
-          display: {
-            left: [],
-            middle: [],
-            right: ["zoomIn", "zoomOut", "close"]
+    document.addEventListener("DOMContentLoaded", () => {
+      const youtubeButton = document.querySelector("[data-youtube-id]");
+      if (youtubeButton) {
+        youtubeButton.addEventListener("click", () => {
+          const videoId = youtubeButton.dataset.youtubeId;
+          if (!videoId) {
+            console.error("YouTube video placeholder is missing its video ID.");
+            return;
           }
-        },
-        Images: {
-          zoom: true,
-          Pan: {
-            keepAspectRatio: true
-          }
-        },
-        wheel: "zoom",
-        captions: function (fancybox, slide) {
-          return slide.triggerEl?.getAttribute("data-caption") || "";
-        }
-      });
-    }
-  </script>  <script>
-    const reviewsSwiper = new Swiper(".testimonials-swiper", {
-      slidesPerView: 1,
-      spaceBetween: 16,
-      loop: true,
-      grabCursor: true,
-      keyboard: { enabled: true },
-      a11y: { enabled: true },
-      autoplay: {
-        delay: 3500,
-        disableOnInteraction: false,
-        pauseOnMouseEnter: true
-      },
-      pagination: {
-        el: ".testimonials-swiper .swiper-pagination",
-        clickable: true
-      },
-      navigation: {
-        nextEl: ".testimonials-next",
-        prevEl: ".testimonials-prev"
-      },
-      breakpoints: {
-        640: { slidesPerView: 2 },
-        1024: { slidesPerView: 3 }
+
+          const iframe = document.createElement("iframe");
+          iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0`;
+          iframe.title = youtubeButton.getAttribute("aria-label") || "YouTube відео про послуги Modulon";
+          iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+          iframe.referrerPolicy = "strict-origin-when-cross-origin";
+          iframe.allowFullscreen = true;
+          youtubeButton.replaceWith(iframe);
+        });
       }
-    });
-  </script>
 
-  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
-  <script>
-    const typed = new Typed("#typed-text", {
-      strings: [
-        "Реальна ціна за 60 секунд.",
-        "Миттєвий розрахунок STL, OBJ та 3MF.",
-        "FDM та SLA друк будь-якої складності.",
-        "100% client-side захист файлів."
-      ],
-      typeSpeed: 50,
-      backSpeed: 30,
-      backDelay: 1500,
-      loop: true
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      const heroTypedText = document.querySelector("#hero-typed-text");
+      if (heroTypedText && !prefersReducedMotion) {
+        const phrases = [
+          "Реальна ціна за 60 секунд.",
+          "Миттєвий розрахунок STL, OBJ та 3MF.",
+          "FDM та SLA друк будь-якої складності.",
+          "100% client-side захист файлів."
+        ];
+        let phraseIndex = 0;
+        let characterIndex = phrases[0].length;
+        let isDeleting = true;
+
+        const typeNextPhrase = () => {
+          if (isDeleting) {
+            characterIndex -= 1;
+            heroTypedText.textContent = phrases[phraseIndex].slice(0, characterIndex);
+            if (characterIndex === 0) {
+              isDeleting = false;
+              phraseIndex = (phraseIndex + 1) % phrases.length;
+              window.setTimeout(typeNextPhrase, 350);
+              return;
+            }
+            window.setTimeout(typeNextPhrase, 30);
+            return;
+          }
+
+          characterIndex += 1;
+          heroTypedText.textContent = phrases[phraseIndex].slice(0, characterIndex);
+          if (characterIndex === phrases[phraseIndex].length) {
+            isDeleting = true;
+            window.setTimeout(typeNextPhrase, 1500);
+            return;
+          }
+          window.setTimeout(typeNextPhrase, 45);
+        };
+
+        window.setTimeout(typeNextPhrase, 1800);
+      }
+
     });
   </script>
-  <script src="js/widget.js?v=6"></script>
 </body>
 </html>

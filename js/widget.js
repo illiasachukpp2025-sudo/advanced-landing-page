@@ -27,6 +27,7 @@
     discount: form.querySelector("#quote-price-discount"),
     total: form.querySelector("#price-total"),
     liveStatus: form.querySelector("#quote-live-status"),
+    materialNote: form.querySelector("#material-note"),
     dropZone: form.querySelector("#quote-drop-zone"),
     submit: form.querySelector("#quote-submit"),
   };
@@ -46,10 +47,18 @@
     ABS: 4.5,
     Resin: 12,
   };
+  const materialNotes = {
+    PLA: "PLA — декор та макети.",
+    PETG: "PETG — міцні кріплення.",
+    ABS: "ABS — термостійкі корпуси.",
+    Resin: "Resin — високоточний друк фотополімерною смолою для деталей із високою деталізацією та ювелірних мікро-моделей.",
+  };
 
   let modelVolume = null;
   let modelSize = null;
   let fileReadSequence = 0;
+  let activeStlWorker = null;
+  let cancelActiveStlWorker = null;
 
   const formatter = new Intl.NumberFormat("uk-UA", {
     minimumFractionDigits: 2,
@@ -123,6 +132,27 @@
     els.total.textContent = "0,00 грн";
   }
 
+  function resetModelAnalysis() {
+    modelVolume = null;
+    modelSize = null;
+    els.volume.textContent = "— см³";
+    els.sizeX.textContent = "— мм";
+    els.sizeY.textContent = "— мм";
+    els.sizeZ.textContent = "— мм";
+    els.geometryStatus.textContent = "Очікуємо на файл для аналізу.";
+    els.fileInput.removeAttribute("aria-invalid");
+    els.fileError.textContent = "";
+    els.fileError.classList.add("hidden");
+    els.dimensionsWarning.classList.add("hidden");
+    els.dropZone.classList.remove(
+      "border-rose-400",
+      "ring-2",
+      "ring-rose-400/40",
+      "border-cyan-300/70"
+    );
+    calculate();
+  }
+
   function syncTechnology() {
     const isSla = getTechnology() === "sla";
     const resin = form.querySelector("#quote-material-resin");
@@ -150,6 +180,10 @@
   }
 
   function calculate() {
+    const material = getMaterial();
+    els.materialLabel.textContent = `(${material})`;
+    els.materialNote.textContent = materialNotes[material];
+
     const quantity = getQuantity();
     if (quantity === null) {
       clearOutputs();
@@ -164,9 +198,6 @@
       ? rawInfill
       : 20;
     els.infillValue.textContent = `${infill}%`;
-
-    const material = getMaterial();
-    els.materialLabel.textContent = `(${material})`;
 
     if (modelVolume === null) {
       clearOutputs();
@@ -216,90 +247,73 @@
       ? `${Math.round(discountRate * 100)}%`
       : "0%";
     els.total.textContent = formatCurrency(total);
-    els.liveStatus.textContent = "Попередню вартість оновлено.";
   }
 
-  function parseBinaryStl(buffer) {
-    const view = new DataView(buffer);
-    if (buffer.byteLength < 84) return null;
-    const triangleCount = view.getUint32(80, true);
-    if (84 + triangleCount * 50 !== buffer.byteLength) return null;
+  function parseStlInWorker(buffer) {
+    return new Promise((resolve, reject) => {
+      const worker = new Worker("js/stl-parser.worker.js");
+      activeStlWorker = worker;
 
-    let volume = 0;
-    let minX = Infinity, minY = Infinity, minZ = Infinity;
-    let maxX = -Infinity, maxY = -Infinity, maxZ = -Infinity;
+      const cleanup = () => {
+        worker.terminate();
+        if (activeStlWorker === worker) activeStlWorker = null;
+        if (cancelActiveStlWorker === cancel) cancelActiveStlWorker = null;
+      };
+      const cancel = () => {
+        cleanup();
+        reject(new DOMException("Аналіз STL скасовано.", "AbortError"));
+      };
+      cancelActiveStlWorker = cancel;
 
-    for (let i = 0; i < triangleCount; i += 1) {
-      const offset = 84 + i * 50;
-      const vertices = [];
-      for (let vertex = 0; vertex < 3; vertex += 1) {
-        const pointOffset = offset + 12 + vertex * 12;
-        const x = view.getFloat32(pointOffset, true);
-        const y = view.getFloat32(pointOffset + 4, true);
-        const z = view.getFloat32(pointOffset + 8, true);
-        vertices.push([x, y, z]);
-        minX = Math.min(minX, x); maxX = Math.max(maxX, x);
-        minY = Math.min(minY, y); maxY = Math.max(maxY, y);
-        minZ = Math.min(minZ, z); maxZ = Math.max(maxZ, z);
+      worker.addEventListener("message", (event) => {
+        cleanup();
+        if (event.data.error) {
+          reject(new Error(event.data.error));
+          return;
+        }
+        resolve(event.data.result);
+      }, { once: true });
+
+      worker.addEventListener("error", (event) => {
+        cleanup();
+        reject(event.error || new Error(event.message || "Не вдалося проаналізувати STL."));
+      }, { once: true });
+
+      try {
+        worker.postMessage(buffer, [buffer]);
+      } catch (error) {
+        cleanup();
+        reject(error);
       }
-      const [a, b, c] = vertices;
-      volume += (a[0] * (b[1] * c[2] - b[2] * c[1])
-        - a[1] * (b[0] * c[2] - b[2] * c[0])
-        + a[2] * (b[0] * c[1] - b[1] * c[0])) / 6;
-    }
-
-    return {
-      volumeCm3: Math.abs(volume) / 1000,
-      sizeMm: [maxX - minX, maxY - minY, maxZ - minZ],
-    };
-  }
-
-  function parseAsciiStl(text) {
-    const vertices = [];
-    const matches = text.matchAll(/vertex\s+([+-]?\d*\.?\d+(?:e[+-]?\d+)?)\s+([+-]?\d*\.?\d+(?:e[+-]?\d+)?)\s+([+-]?\d*\.?\d+(?:e[+-]?\d+)?)\s*/gi);
-    for (const match of matches) {
-      vertices.push(match.slice(1, 4).map(Number));
-    }
-    if (vertices.length < 3 || vertices.length % 3 !== 0) return null;
-
-    let volume = 0;
-    let minX = Infinity, minY = Infinity, minZ = Infinity;
-    let maxX = -Infinity, maxY = -Infinity, maxZ = -Infinity;
-
-    vertices.forEach(([x, y, z]) => {
-      minX = Math.min(minX, x); maxX = Math.max(maxX, x);
-      minY = Math.min(minY, y); maxY = Math.max(maxY, y);
-      minZ = Math.min(minZ, z); maxZ = Math.max(maxZ, z);
     });
-
-    for (let i = 0; i < vertices.length; i += 3) {
-      const [a, b, c] = vertices.slice(i, i + 3);
-      volume += (a[0] * (b[1] * c[2] - b[2] * c[1])
-        - a[1] * (b[0] * c[2] - b[2] * c[0])
-        + a[2] * (b[0] * c[1] - b[1] * c[0])) / 6;
-    }
-
-    return {
-      volumeCm3: Math.abs(volume) / 1000,
-      sizeMm: [maxX - minX, maxY - minY, maxZ - minZ],
-    };
   }
 
   function renderModelAnalysis(result) {
-    modelVolume = result.volumeCm3;
-    modelSize = result.sizeMm;
+    const volume = result.volumeCm3;
+    const size = result.sizeMm;
+    const hasValidSize = Array.isArray(size) &&
+      size.length === 3 &&
+      size.every((dimension) => Number.isFinite(dimension) && dimension >= 0);
 
-    if (!Number.isFinite(modelVolume) || modelVolume < 0.1 || modelVolume > 3000) {
-      els.volume.textContent = `${formatter.format(modelVolume)} см³`;
-      els.fileError.textContent = "Введіть коректний об’єм моделі від 0.1 до 3000 см³";
+    if (!Number.isFinite(volume) || volume < 0.1 || volume > 3000 || !hasValidSize) {
+      modelVolume = null;
+      modelSize = null;
+      els.fileInput.setAttribute("aria-invalid", "true");
+      els.volume.textContent = Number.isFinite(volume) ? `${formatter.format(volume)} см³` : "— см³";
+      els.fileError.textContent = Number.isFinite(volume) && (volume < 0.1 || volume > 3000)
+        ? "Об’єм STL має бути від 0.1 до 3000 см³."
+        : "Не вдалося визначити коректну геометрію STL-моделі.";
       els.fileError.classList.remove("hidden");
       if (els.dropZone) els.dropZone.classList.add("border-rose-400", "ring-2", "ring-rose-400/40");
-      els.liveStatus.textContent = "Розрахунок заблоковано через некоректний об’єм.";
-      clearOutputs();
+      calculate();
+      els.liveStatus.textContent = "Розрахунок заблоковано через некоректну геометрію.";
       return;
     }
 
+    modelVolume = volume;
+    modelSize = size;
     els.volume.textContent = `${formatter.format(modelVolume)} см³`;
+    els.fileInput.removeAttribute("aria-invalid");
     els.sizeX.textContent = `${formatter.format(modelSize[0])} мм`;
     els.sizeY.textContent = `${formatter.format(modelSize[1])} мм`;
     els.sizeZ.textContent = `${formatter.format(modelSize[2])} мм`;
@@ -318,9 +332,12 @@
 
   els.fileInput.addEventListener("change", async () => {
     const currentReadSequence = ++fileReadSequence;
+    if (cancelActiveStlWorker) cancelActiveStlWorker();
+    resetModelAnalysis();
     const file = els.fileInput.files?.[0];
     if (!file) {
-      els.fileError.textContent = "Оберіть файл STL, OBJ або 3MF.";
+      els.fileInput.setAttribute("aria-invalid", "true");
+      els.fileError.textContent = "Оберіть STL-файл для автоматичного розрахунку.";
       els.fileError.classList.remove("hidden");
       if (els.dropZone) els.dropZone.classList.add("border-rose-400", "ring-2", "ring-rose-400/40");
       return;
@@ -328,50 +345,67 @@
 
     const extension = file.name.split(".").pop()?.toLowerCase();
     if (!["stl", "obj", "3mf"].includes(extension)) {
-      els.fileError.textContent = "Оберіть файл формату STL, OBJ або 3MF.";
+      els.fileInput.setAttribute("aria-invalid", "true");
+      els.fileError.textContent = "Оберіть STL, OBJ або 3MF.";
       els.fileError.classList.remove("hidden");
       if (els.dropZone) els.dropZone.classList.add("border-rose-400", "ring-2", "ring-rose-400/40");
-      modelVolume = null;
-      calculate();
+      return;
+    }
+
+    if (extension !== "stl") {
+      els.fileInput.setAttribute("aria-invalid", "true");
+      els.fileError.textContent = "Автоматичний розрахунок наразі підтримує лише STL. OBJ та 3MF можна передати для ручної оцінки.";
+      els.fileError.classList.remove("hidden");
+      els.geometryStatus.textContent = "Цей формат не аналізується автоматично.";
+      if (els.dropZone) els.dropZone.classList.add("border-rose-400", "ring-2", "ring-rose-400/40");
       return;
     }
 
     try {
-      if (extension === "stl") {
-        const buffer = await file.arrayBuffer();
-        if (currentReadSequence !== fileReadSequence) return;
-        let result = parseBinaryStl(buffer);
-        if (!result) {
-          result = parseAsciiStl(new TextDecoder("utf-8").decode(buffer));
-        }
-        if (!result) throw new Error("Не вдалося прочитати STL");
-        renderModelAnalysis(result);
-      } else {
-        els.geometryStatus.textContent = "Файл завантажено. Точний об’єм у цьому формати буде розраховано після завантаження моделі.";
-        els.fileError.classList.add("hidden");
-        els.fileError.textContent = "";
-        if (els.dropZone) els.dropZone.classList.remove("border-rose-400", "ring-2", "ring-rose-400/40");
-        modelVolume = Math.max(0.1, file.size / 1000);
-        if (!Number.isFinite(modelVolume) || modelVolume < 0.1 || modelVolume > 3000) {
-          els.fileError.textContent = "Введіть коректний об’єм моделі від 0.1 до 3000 см³";
-          els.fileError.classList.remove("hidden");
-          if (els.dropZone) els.dropZone.classList.add("border-rose-400", "ring-2", "ring-rose-400/40");
-          clearOutputs();
-          return;
-        }
-        els.volume.textContent = "— см³";
-        els.sizeX.textContent = "— мм";
-        els.sizeY.textContent = "— мм";
-        els.sizeZ.textContent = "— мм";
-        calculate();
-      }
+      const buffer = await file.arrayBuffer();
+      if (currentReadSequence !== fileReadSequence) return;
+      const result = await parseStlInWorker(buffer);
+      if (currentReadSequence !== fileReadSequence) return;
+      if (!result) throw new Error("Не вдалося прочитати STL");
+      renderModelAnalysis(result);
     } catch (error) {
-      els.fileError.textContent = "Не вдалося прочитати файл. Завантажте коректний STL, OBJ або 3MF.";
+      if (currentReadSequence !== fileReadSequence) return;
+      els.fileInput.setAttribute("aria-invalid", "true");
+      els.fileError.textContent = "Не вдалося прочитати STL. Перевірте файл і спробуйте ще раз.";
       els.fileError.classList.remove("hidden");
-      modelVolume = null;
-      calculate();
+      els.geometryStatus.textContent = "Аналіз STL завершився помилкою.";
+      els.liveStatus.textContent = "Розрахунок недоступний через помилку аналізу STL.";
     }
   });
+
+  if (els.dropZone) {
+    const clearDragState = () => {
+      els.dropZone.classList.remove("border-cyan-300", "bg-[#0066FF]/10");
+    };
+
+    ["dragenter", "dragover"].forEach((eventName) => {
+      els.dropZone.addEventListener(eventName, (event) => {
+        event.preventDefault();
+        els.dropZone.classList.add("border-cyan-300", "bg-[#0066FF]/10");
+      });
+    });
+
+    ["dragleave", "drop"].forEach((eventName) => {
+      els.dropZone.addEventListener(eventName, (event) => {
+        event.preventDefault();
+        clearDragState();
+      });
+    });
+
+    els.dropZone.addEventListener("drop", (event) => {
+      const file = event.dataTransfer?.files?.[0];
+      if (!file) return;
+      const transfer = new DataTransfer();
+      transfer.items.add(file);
+      els.fileInput.files = transfer.files;
+      els.fileInput.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+  }
 
   els.infill.addEventListener("input", calculate);
   els.quantity.addEventListener("input", calculate);
@@ -397,13 +431,21 @@
       }
 
       if (modelVolume === null) {
-        els.fileError.textContent = "Спочатку завантажте 3D-модель.";
+        els.fileError.textContent = "Спочатку завантажте коректну STL-модель.";
         els.fileError.classList.remove("hidden");
         els.fileInput.focus();
         return;
       }
 
-      els.liveStatus.textContent = "Замовлення додано до кошика. Фінальна ціна підтвердиться менеджером.";
+      els.liveStatus.textContent = "Попередню оцінку підготовлено. Заповніть форму нижче, щоб продовжити.";
+      const leadForm = document.querySelector("#lead-form");
+      if (leadForm) {
+        leadForm.scrollIntoView({
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+          block: "start",
+        });
+        leadForm.querySelector("#user_name")?.focus({ preventScroll: true });
+      }
     });
   }
 
